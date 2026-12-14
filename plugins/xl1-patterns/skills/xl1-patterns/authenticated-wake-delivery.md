@@ -6,7 +6,7 @@ Event Kit delivers **wakes** (scheduling hints). It does **not** replace chain t
 
 **Builds on:**
 - [Statement Graph](statement-graph.md) — grant / revocation and D-005 handshake objects claimed on XL1
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway-node.md) — finalized head for grant lag checks
+- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — finalized head for grant lag checks
 
 **Maturity:** `@xyo-network/event-kit-*` **2.2.x** is public npm and requires **Node ≥ 26**. D-002 through D-005 are accepted; source-aware wakes and explicit delivery modes are implemented, with qualification gates still open. Local, packed-consumer, and owned-dev-chain evidence does not establish hosted, partner, Sequence, Mainnet, or multi-VM qualification. Teach the architecture; do not claim production multi-host conformance from publication alone. Event Kit is prerelease: older wire objects and incompatible checkpoints are rejected, never converted on read.
 
@@ -74,7 +74,7 @@ Namespace `network.xyo.event.wake`:
 | `network.xyo.event.wake.grant.revocation` | `{ grant: <grant objectHash> }` — claimed by the pinned controller only, `subject` = publisher |
 | `network.xyo.event.wake.publisher`, `.publisher.key`, `.subscription`, `.challenge` / `.challenge.response`, `.subscription.acceptance` | D-005 handshake: service advertisement, encryption key, HPKE-encrypted subscription, endpoint challenge, publisher acceptance. Service, key, subscription, and acceptance each have a `.revocation` form |
 
-Event Kit schema names remain unversioned. Do not propose `.v2` or other structural suffixes for successors: new structure revisions follow [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/payload-schema-evolution.md). Existing Event Kit JWT/envelope/hash contracts still require their own coordinated version-support migration; adding `$version` to a strict legacy envelope is not automatically supported. `grantId` is 16 cryptographically random bytes encoded as 32 lowercase hexadecimal characters. It stays stable when retrying or republishing the same logical grant; re-enabling after revocation creates a new grant object with a fresh `grantId`.
+Event Kit schema names remain unversioned. Do not propose `.v2` or other structural suffixes for successors: new structure revisions follow [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md). Existing Event Kit JWT/envelope/hash contracts still require their own coordinated version-support migration; adding `$version` to a strict legacy envelope is not automatically supported. `grantId` is 16 cryptographically random bytes encoded as 32 lowercase hexadecimal characters. It stays stable when retrying or republishing the same logical grant; re-enabling after revocation creates a new grant object with a fresh `grantId`.
 
 Grants are ordinary SG objects: **claim** to publish; **claim a revocation object** to negate (no SG revoke verb). Because they are claimed through Statement Graph, grant and revocation objects cannot carry `$` client metadata such as `$version` (see [Statement Graph — Existing hash contract](statement-graph.md#existing-hash-contract)), so a structure revision of either object cannot be expressed as a `$version` bump while that data-hash contract stands.
 
@@ -144,5 +144,5 @@ Best Effort has no `WakeQueue`: hints commit to an `AtomicBestEffortInbox` (`cre
 ## Cross-references
 
 - [Statement Graph](statement-graph.md)
-- [XL1 dApp Kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-dapp-kit/SKILL.md) / [Events and wakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-dapp-kit/events-and-wakes.md) — how hosts turn admitted wakes into durable application events
+- [XL1 dApp Kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-dapp-kit/SKILL.md) / [Events and wakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-dapp-kit/events-and-wakes.md) — how hosts turn admitted wakes into durable application events
 - Package docs: the READMEs of the published `@xyo-network/event-kit-*` packages on npm

@@ -241,5 +241,5 @@ Require all of these before calling the fixture healthy:
 
 - [Local dev-chain verification](local-chain.md) — chain-only signer and transaction verification.
 - [Full local XL1 dApp stack](local-dapp-stack.md) — add a real reducer and coherent published state/index.
-- [XL1 datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md) — the protocol `/dataLake` interface, distinct from this object-store fixture.
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway-node.md) — canonical Node chain access.
+- [XL1 datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — the protocol `/dataLake` interface, distinct from this object-store fixture.
+- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — canonical Node chain access.

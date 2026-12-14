@@ -6,9 +6,9 @@ This is an **application-layer substrate**, not part of core XL1 consensus. Peer
 
 **Builds on:**
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — finalized-only replay, two-step reads (schemas on the chain, bodies by hash)
-- [Finalized block streams](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md#finalized-block-stream) — ordered gap-aware delivery for indexers
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md) — object bodies referenced by hash
-- [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md) — authorship on the BoundWitness, not invented payload `from` fields
+- [Finalized block streams](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#finalized-block-stream) — ordered gap-aware delivery for indexers
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — object bodies referenced by hash
+- [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md) — authorship on the BoundWitness, not invented payload `from` fields
 
 **Used by:** Event Kit wake grants and handshake objects (`@xyo-network/event-kit-statement-graph`) and Service Kit finalized service/datalake descriptor views (`@xyo-network/service-kit-statement-graph`). For wallet-authenticated wake delivery on top of grants, see [Authenticated Wake Delivery](authenticated-wake-delivery.md).
 
@@ -49,7 +49,7 @@ A transaction commits each payload's **root** hash, and the co-commit gate (like
 
 The Claim event itself is elevated by root hash, so on the XL1 path its carrier may carry `$` client metadata. Carrier verification strips only `_` storage fields before recomputing that root hash; the strict Claim guard strips both `_` and `$` before parsing fields. Never strict-parse a hydrated body directly. (The trusted local runner in `-engine-actor` has no block carrier and refuses Claim events whose root and data hashes differ.)
 
-New generic application identities/references outside this contract default to root hashes (see [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/payload-schema-evolution.md)).
+New generic application identities/references outside this contract default to root hashes (see [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md)).
 
 ### Fold materializes claims; views add meaning
 
@@ -162,7 +162,7 @@ Import NSIDs and builders from these packages — do not invent parallel claim s
 
 ## Pattern Overview
 
-1. Define **vocabulary object schemas** under your product namespace (`network.xyo.<product>.*` or `com.<org>.*` per [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md#schema-naming)). Objects you claim carry no `$` client metadata.
+1. Define **vocabulary object schemas** under your product namespace (`network.xyo.<product>.*` or `com.<org>.*` per [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md#schema-naming)). Objects you claim carry no `$` client metadata.
 2. Decide each Claim's **subject** (the address or content hash it is about) and compute the objects' data hashes.
 3. `buildClaim({ source, subject, hashes })` then `publishStatements(...)`: the Claim is elevated, every claimed object rides the same transaction, and object bodies are insert-verified into the datalake before broadcast.
 4. The indexer scans finalized blocks under a replay contract whose `foldVersion` is `STATEMENT_FOLD_VERSION` and whose `gateProfile` declares any strict gates; product views derive live meaning.
@@ -267,5 +267,6 @@ Actor hosts (`-engine-actor`):
 ## Cross-references
 
 - [Authenticated Wake Delivery](authenticated-wake-delivery.md) — Event Kit grants on this substrate
-- [XL1 dApp Kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-dapp-kit/SKILL.md) — hosts that consume wakes / projections
+- [XL1 dApp Kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-dapp-kit/SKILL.md) — hosts that consume wakes / projections
+- [XYO sub-protocols on XL1](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-sub-protocol/SKILL.md) — how to structure the repository of a normative XYO sub-protocol; it uses Statement Graph as its implemented example
 - Package docs: the READMEs of the published `@xyo-network/xl1-statement-graph-*` packages on npm (schemas, protocol, sdk, engine, engine-actor, testing)

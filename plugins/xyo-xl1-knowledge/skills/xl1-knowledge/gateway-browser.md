@@ -2,7 +2,7 @@
 
 How to construct an XL1 gateway in a browser — React dApps, plain websites, workers, service workers, and browser extensions. `@xyo-network/xl1-browser-system` is the preferred integration substrate for every one of those realms, and **REST is the preferred transport** when configuring it. The XL1 browser wallet remains the mechanism that publishes a write-capable gateway to the page; this file covers the browser system, the wallet, the React providers that wrap both, and the hook dApps use to reach the gateway.
 
-**Scope:** environment-specific *construction* of a browser-side gateway. Once you have a gateway, the chain reads, transaction methods, and datalake access work the same as in any other environment — see [Gateway](gateway.md) for the API surface and [Gateway](gateway.md) for cross-environment recipes. For browser UX patterns built on top of the gateway (wallet connection UI, display conventions, capability-aware components), see [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/browser-ux.md).
+**Scope:** environment-specific *construction* of a browser-side gateway. Once you have a gateway, the chain reads, transaction methods, and datalake access work the same as in any other environment — see [Gateway](gateway.md) for the API surface and [Gateway](gateway.md) for cross-environment recipes. For browser UX patterns built on top of the gateway (wallet connection UI, display conventions, capability-aware components), see [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md).
 
 For the Node / server-side equivalent, see [Node Gateway](gateway-node.md). For backend identity creation (Node services, indexers, CLIs, headless verification scripts), use the canonical seed-phrase pattern in [XL1 Identity & Wallets](identity.md) — `generateXyoBaseWalletFromPhrase` + `derivePath('<index>')` for the account, which goes straight to `GatewayBuilder.account(...)`. The lower-level XYO primitives (`Account.create({ mnemonic })`, `HDWallet.fromPhrase`) in [Identity & Signing](../xyo-knowledge/identity.md) land on account 0 (`m/44'/60'/0'/0/0`), but they root the wallet at that leaf, so they cannot derive the wallet's other accounts — use the XL1 helpers whenever you need an account index.
 
@@ -105,7 +105,7 @@ To follow finalized blocks inside a browser system, subclass `Xl1FinalizedBlockA
 - Scheduling is off by default: call `runOnce()` / `wake()`, or enable the inherited periodic scheduling.
 - A continuity failure (`FinalizedBlockStreamDesyncError`) is terminal for that actor instance.
 
-The browser realm does not change the indexing rule: multi-user derived views still come from the companion service's `/api/*` index — see [Chain Data Indexing — Client](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/chain-data-indexing-client.md#when-browser-indexing-is-wrong).
+The browser realm does not change the indexing rule: multi-user derived views still come from the companion service's `/api/*` index — see [Chain Data Indexing — Client](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-client.md#when-browser-indexing-is-wrong).
 
 ### Anti-patterns
 
@@ -129,7 +129,7 @@ The XL1 wallet is a Chrome browser extension for interacting with the XYO Layer 
 - Uses **PostMessage RPC transport** for communication between the dApp page and the wallet extension
 - **Browser interface conformance vectors:** the page-injected `globalThis.xyo` contract, window events (`xyo:plugin-ready`, `xyo:wallet-authentication-changed`), `PostMessageRpcTransport` framing, signer/co-sign/JWT auth, retained `walletSigning` receipts, and permission/data-lake wire contracts are published in the `xl1-browser` vector group (`https://vectors.protocol.xl1.network/vectors/xl1-browser/manifest.json`) for Chrome, iOS `WKWebView`, and Android `WebView` compatibility verification — see [Shared Test Vectors — `xl1-browser`](vectors.md#xl1-browser-browser-wallet-interface).
 
-A dApp requests one wallet permission — `xyoWallet_getAccounts`, during the connect flow; its grant also covers `xyoSigner_address` — and never includes `xyoDataLakes_get` or `xyoDataLakes_insert` in a permission request: it reaches datalakes directly over HTTP (see [Datalakes — Two Independent Datalake Clients](datalakes.md#two-independent-datalake-clients)). See also [Wallet — Permissions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/wallet.md#permissions) for the rest of the permission surface.
+A dApp requests one wallet permission — `xyoWallet_getAccounts`, during the connect flow; its grant also covers `xyoSigner_address` — and never includes `xyoDataLakes_get` or `xyoDataLakes_insert` in a permission request: it reaches datalakes directly over HTTP (see [Datalakes — Two Independent Datalake Clients](datalakes.md#two-independent-datalake-clients)). See also [Wallet — Permissions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/wallet.md#permissions) for the rest of the permission surface.
 
 ---
 
@@ -180,7 +180,7 @@ function App() {
 - **No wallet found** — `defaultGateway` is the in-page gateway for `gatewayName`.
 - **Wallet discovery still running** — `defaultGateway` and both `gateways` entries are `undefined`, so consumers render a loading state instead of committing to either source.
 
-So `'addPayloadsToChain' in defaultGateway` detects an installed wallet, not a connected one. Read public data from `gateways.inPageGateway`, and gate writes on a granted account as well as the runner — see [Browser UX — Capability-Aware Components](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/browser-ux.md#capability-aware-components).
+So `'addPayloadsToChain' in defaultGateway` detects an installed wallet, not a connected one. Read public data from `gateways.inPageGateway`, and gate writes on a granted account as well as the runner — see [Browser UX — Capability-Aware Components](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md#capability-aware-components).
 
 **Always set `transport="rest"`.** `InPageGatewaysProvider` accepts a
 `transport?: 'rpc' | 'rest'` prop selecting how each in-page gateway reads chain
@@ -238,7 +238,7 @@ function MyComponent() {
 
 Use `gateways.inPageGateway` for public reads and `defaultGateway` for writes, gated on a granted account as well as `'addPayloadsToChain' in defaultGateway`.
 
-For the methods to call on `defaultGateway` once you have it, see [Gateway](gateway.md). For UX patterns built on top of the gateway — wallet connection UI, lifting the connected address, capability-aware components, display conventions — see [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/browser-ux.md).
+For the methods to call on `defaultGateway` once you have it, see [Gateway](gateway.md). For UX patterns built on top of the gateway — wallet connection UI, lifting the connected address, capability-aware components, display conventions — see [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md).
 
 ---
 
@@ -264,8 +264,8 @@ Previous generation — do not use in new work:
 
 - [Gateway](gateway.md) — generic concepts, viewer API, networks, transports, anti-patterns
 - [Gateway](gateway.md) — reading state, submitting transactions, capability detection, datalake access
-- [In-Page Data Lakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/in-page-datalakes.md) — the read-without-a-wallet pattern built on the in-page REST gateway
-- [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-patterns/browser-ux.md) — UX patterns built on top of the gateway
+- [In-Page Data Lakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/in-page-datalakes.md) — the read-without-a-wallet pattern built on the in-page REST gateway
+- [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md) — UX patterns built on top of the gateway
 - [Node Gateway](gateway-node.md) — server-side construction
 - [Shared Test Vectors — `xl1-browser`](vectors.md#xl1-browser-browser-wallet-interface) — authoritative `globalThis.xyo`, `PostMessageRpcTransport`, signer/JWT, retained signing, and permissions test vectors for Chrome, iOS, and Android wallets
 - [Identity & Signing](../xyo-knowledge/identity.md) — `Account`, `HDWallet`, mnemonic / seed-phrase construction

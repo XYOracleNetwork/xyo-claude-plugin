@@ -2,17 +2,17 @@
 
 Read this pattern when two or more parties need to exchange assets (or a payment for an asset) **atomically** — neither side gets what they want unless every side has irreversibly committed. Classic examples: an asset-for-payment purchase, a swap of two on-chain artifacts, a multi-signer release of a held resource.
 
-This is the dApp-shaped projection of the multi-party escrow flow used in the XYO/XNS registrar (`network.xyo.escrow.terms` / `network.xyo.escrow.outcome`, with their validators, in `@xyo-network/payload-plugins/payment`). The full escrow flow uses a server-side [Sentinel](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/modules.md) module as its escrow agent to mediate; this pattern shows how to achieve the same atomic-exchange guarantees on XL1 with the chain as the only integration point.
+This is the dApp-shaped projection of the multi-party escrow flow used in the XYO/XNS registrar (`network.xyo.escrow.terms` / `network.xyo.escrow.outcome`, with their validators, in `@xyo-network/payload-plugins/payment`). The full escrow flow uses a server-side [Sentinel](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/modules.md) module as its escrow agent to mediate; this pattern shows how to achieve the same atomic-exchange guarantees on XL1 with the chain as the only integration point.
 
 **Builds on:**
 - [Commit-Reveal Primitive](commit-reveal.md) — each party's secret commit is one half of the proof
-- [Protocol Primitives — Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses) — joint signatures and authority verification
+- [Protocol Primitives — Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses) — joint signatures and authority verification
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — schema-based reads of exchange state
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway-browser.md) — `addPayloadsToChain` for transaction submission via the wallet
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — `addPayloadsToChain` for transaction submission via the wallet
 
 ---
 
-The SDK exchange terms/secrets use prescribed **data-hash** commitments. Preserve this shipped protocol contract and use its `is…`/`as…`/`to…` guards — the SDK ships no exchange builders or validators, so build with `PayloadBuilder` and run the [Validation Gates](#validation-gates) yourself. New independent application commitments default to root hashes; an exchange migration needs coordinated compatibility and replay handling. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/payload-schema-evolution.md).
+The SDK exchange terms/secrets use prescribed **data-hash** commitments. Preserve this shipped protocol contract and use its `is…`/`as…`/`to…` guards — the SDK ships no exchange builders or validators, so build with `PayloadBuilder` and run the [Validation Gates](#validation-gates) yourself. New independent application commitments default to root hashes; an exchange migration needs coordinated compatibility and replay handling. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md).
 
 ## Why a separate pattern
 
@@ -35,9 +35,9 @@ A single immutable payload (`ExchangeTerms`) declaring:
 - The authority addresses authorized to sign appraisals, receipts, or outcomes
 - The validity window (`nbf`/`exp`)
 
-Both (or all) parties co-sign the terms in a single `BoundWitnessBuilder().signers([...]).payload(terms)` call — see [Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses). The co-signed terms BW is the entry point of the exchange.
+Both (or all) parties co-sign the terms in a single `BoundWitnessBuilder().signers([...]).payload(terms)` call — see [Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses). The co-signed terms BW is the entry point of the exchange.
 
-The `.signers([...])` examples in this pattern assume every key is in one process. Parties in separate processes reserve each other's slots with `.participant(s)` and each fill their own with `cosignBoundWitness` — see [Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
+The `.signers([...])` examples in this pattern assume every key is in one process. Parties in separate processes reserve each other's slots with `.participant(s)` and each fill their own with `cosignBoundWitness` — see [Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
 
 ### Party secrets
 
@@ -52,7 +52,7 @@ Some exchanges depend on third-party attestations:
 - **Payment authority** signs a receipt confirming payment was received
 - **Outcome authority** signs the final outcome (analogous to the `outcomeAuthorities` in [prediction markets](commit-reveal-prediction-markets.md#phase-1-create-market))
 
-Each attestation's BW must pass `BoundWitnessValidator.validate()` (its signatures verify) and list a signer from the configured, non-empty authority list (`addressesContainsAny(bw, terms.<...>Authorities)`) — any one signer in the list suffices. `addressesContainsAll` / `addressesContainsAny` check membership in `addresses` only, never the signatures, and both return `true` for an empty list; see [Verifying multi-signer witnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#verifying-multi-signer-witnesses).
+Each attestation's BW must pass `BoundWitnessValidator.validate()` (its signatures verify) and list a signer from the configured, non-empty authority list (`addressesContainsAny(bw, terms.<...>Authorities)`) — any one signer in the list suffices. `addressesContainsAll` / `addressesContainsAny` check membership in `addresses` only, never the signatures, and both return `true` for an empty list; see [Verifying multi-signer witnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#verifying-multi-signer-witnesses).
 
 ### Outcome
 
@@ -62,7 +62,7 @@ A lean payload — just `{ outcome: 'fulfilled' | 'rejected', terms: <hash> }` �
 
 ## Schema Design
 
-The `network.xyo.exchange.*` namespace is a canonical XYO Foundation–blessed protocol. Import the types from the SDK rather than redefining; these schema names are reserved to the XYO Foundation, while application schemas you author on top belong under your own `com.<your-org>.<app>.*` namespace (see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md#schema-naming)).
+The `network.xyo.exchange.*` namespace is a canonical XYO Foundation–blessed protocol. Import the types from the SDK rather than redefining; these schema names are reserved to the XYO Foundation, while application schemas you author on top belong under your own `com.<your-org>.<app>.*` namespace (see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md#schema-naming)).
 
 ```ts
 import {
@@ -142,7 +142,7 @@ This is the canonical "exchange opened" event. `BoundWitnessValidator.validate()
 
 ### Phase 3: Authority attestation (optional)
 
-If the exchange depends on appraisals or payment receipts, the relevant authority signs a payload referencing the terms by hash and is included in the supporting evidence. The Exchange model ships no appraisal or receipt schema — name your own attestation schemas under your application namespace (e.g. `com.<your-org>.<app>.appraisal`, `com.<your-org>.<app>.receipt`), never under the reserved `network.xyo.*` (see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md#schema-naming)).
+If the exchange depends on appraisals or payment receipts, the relevant authority signs a payload referencing the terms by hash and is included in the supporting evidence. The Exchange model ships no appraisal or receipt schema — name your own attestation schemas under your application namespace (e.g. `com.<your-org>.<app>.appraisal`, `com.<your-org>.<app>.receipt`), never under the reserved `network.xyo.*` (see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md#schema-naming)).
 
 The authority gate validates each attestation: `attestationBw` must pass `BoundWitnessValidator.validate()`, then `addressesContainsAny(attestationBw, terms.appraisalAuthorities)` (or `paymentAuthorities`). Any one address in the list suffices; an empty list must count as "no authority", never as a pass.
 

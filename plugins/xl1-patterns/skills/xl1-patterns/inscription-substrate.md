@@ -5,15 +5,15 @@ Read this pattern when your application needs **persistent, transferable, owned 
 This pattern is the substrate. Higher-layer protocols (fungible tokens, collections, recursive content) compose on top of it. See [Fungible Tokens](fungible-tokens.md) for the canonical example.
 
 **Builds on:**
-- [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md) — the foundational decomposition this pattern exploits
+- [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md) — the foundational decomposition this pattern exploits
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — schema-based payload submission and read models
 - [In-Page Data Lakes](in-page-datalakes.md) — read-only browse without a wallet
-- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md) — `connection.viewer.finalization` for finalized state, `connection.viewer.block` for block reads (on-chain payloads only)
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md) — off-chain payload storage referenced by on-chain hash
+- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) — `connection.viewer.finalization` for finalized state, `connection.viewer.block` for block reads (on-chain payloads only)
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — off-chain payload storage referenced by on-chain hash
 
 ---
 
-Ordinal inscription IDs and sentinel/burn derivation are existing **data-hash** contracts. Preserve their algorithms; root hashes are the default for new application contracts outside this substrate. Never substitute `_hash` for `_dataHash` when metadata is present. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/payload-schema-evolution.md).
+Ordinal inscription IDs and sentinel/burn derivation are existing **data-hash** contracts. Preserve their algorithms; root hashes are the default for new application contracts outside this substrate. Never substitute `_hash` for `_dataHash` when metadata is present. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md).
 
 ## The Problem
 
@@ -36,7 +36,7 @@ This split is what makes the substrate scale cleanly to higher layers. Token ope
 
 ### Identity is content-addressed; authorship is structural
 
-The inscription ID is the data hash of the inscription payload. The actor — the inscriber, the transferer, the eventual owner — is derived from the wrapping BoundWitness signer, never from a payload field. See [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md) for why.
+The inscription ID is the data hash of the inscription payload. The actor — the inscriber, the transferer, the eventual owner — is derived from the wrapping BoundWitness signer, never from a payload field. See [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md) for why.
 
 ### Indexers derive state from finalized blocks only
 
@@ -70,7 +70,7 @@ TransactionBoundWitness ──────────────► canonical 
 
 ## Step 1: Use the Substrate Types
 
-Both schemas ship from the SDK under the chain-agnostic `network.xyo.ordinal.*` namespace — import them rather than redefining. Application schemas built *on top* of the substrate still belong under your own `com.<your-org>.<app>.*` namespace; see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md#schema-naming).
+Both schemas ship from the SDK under the chain-agnostic `network.xyo.ordinal.*` namespace — import them rather than redefining. Application schemas built *on top* of the substrate still belong under your own `com.<your-org>.<app>.*` namespace; see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md#schema-naming).
 
 ```ts
 import {
@@ -181,7 +181,7 @@ The wallet signs the wrapping `TransactionBoundWitness`. The indexer reads `tx.f
 
 ## Step 4: Build the Indexer
 
-The indexer is the off-chain component that derives the ownership ledger. In production, package it as a diviner module ([Module System](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/modules.md)). For prototypes, an in-memory worker is enough.
+The indexer is the off-chain component that derives the ownership ledger. In production, package it as a diviner module ([Module System](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/modules.md)). For prototypes, an in-memory worker is enough.
 
 ### Indexing posture: unbounded, ordered, with a permanent floor
 
@@ -233,7 +233,7 @@ The `byOwner` side-index is maintained alongside `artifacts` during replay. It c
 
 ### Replay loop
 
-A hydrated block is a tuple `[BlockBoundWitness, Payload[]]` where the payloads array contains the block's **on-chain** payloads only — system payloads and the `TransactionBoundWitness` instances that introduced application data. The off-chain inscription / transfer payloads referenced by each `TransactionBoundWitness.payload_hashes[]` are **not** in `payloads`, even with a datalake configured (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)).
+A hydrated block is a tuple `[BlockBoundWitness, Payload[]]` where the payloads array contains the block's **on-chain** payloads only — system payloads and the `TransactionBoundWitness` instances that introduced application data. The off-chain inscription / transfer payloads referenced by each `TransactionBoundWitness.payload_hashes[]` are **not** in `payloads`, even with a datalake configured (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)).
 
 The `TransactionBoundWitness` is the structural carrier of authorship — its `from` field is the signer, its `payload_hashes[]` lists the wrapped payload hashes, and its parallel `payload_schemas[]` tells you what each one is *without* fetching it. The replay applies one finalized block at a time in a three-pass scan: list every substrate hash the block's transactions reference, in canonical order, each paired with *its own* transaction's signer; fetch the distinct off-chain bodies once from the datalake with `datalakeViewer.get(...)` (no gateway read returns them); then apply the refs in order, looking each body up by hash.
 
@@ -427,7 +427,7 @@ Four browse paths, picked by what the UI needs and what infrastructure is availa
 
 ### All inscriptions of a given content type
 
-Walk the chain and use the two-step pattern: each block read returns the on-chain `TransactionBoundWitness` instances, you scan their `payload_schemas[]` for the inscription schema, then fetch the matching `payload_hashes[]` from the datalake with `datalakeViewer.get(...)`. Inscription payload bodies live in the datalake — they are not in `block[1]` (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). For an explorer-style "all inscriptions ever" view, persist `lastSeenBlock` between sessions so each load only walks new blocks; for a recent-window view, walk from `head - WINDOW`.
+Walk the chain and use the two-step pattern: each block read returns the on-chain `TransactionBoundWitness` instances, you scan their `payload_schemas[]` for the inscription schema, then fetch the matching `payload_hashes[]` from the datalake with `datalakeViewer.get(...)`. Inscription payload bodies live in the datalake — they are not in `block[1]` (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). For an explorer-style "all inscriptions ever" view, persist `lastSeenBlock` between sessions so each load only walks new blocks; for a recent-window view, walk from `head - WINDOW`.
 
 ```ts
 import { asXL1BlockNumber, isTransactionBoundWitness } from '@xyo-network/xl1-sdk'
@@ -459,7 +459,7 @@ for (let n = lastSeenBlock + 1; n <= head; n++) {
 }
 ```
 
-Do not reach for `datalakeViewer.next({ allowedSchemas: [InscriptionSchema] })` — the XL1 datalake is content-addressed and has no cursor pagination, so `.next()` is an unbounded scan with no chain context. See [Datalakes — How to read](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md).
+Do not reach for `datalakeViewer.next({ allowedSchemas: [InscriptionSchema] })` — the XL1 datalake is content-addressed and has no cursor pagination, so `.next()` is an unbounded scan with no chain context. See [Datalakes — How to read](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md).
 
 ### Ownership-aware browsing (per-address side-index)
 
@@ -560,7 +560,7 @@ await datalakeRunner.insert([content, inscription])
 await defaultGateway.addPayloadsToChain([], [content, inscription])
 ```
 
-`.signers([...])` signs every slot at `build()`, so it needs all the parties' keys in one process. When the parties sign from separate processes, reserve their slots by address and have each one cosign in turn — see [Primitives — Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
+`.signers([...])` signs every slot at `build()`, so it needs all the parties' keys in one process. When the parties sign from separate processes, reserve their slots by address and have each one cosign in turn — see [Primitives — Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
 
 The wrapping `TransactionBoundWitness` still has a single `from` (the gas payer); the *artifact's* signer set is `inscription.addresses[]`.
 

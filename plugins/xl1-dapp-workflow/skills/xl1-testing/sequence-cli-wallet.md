@@ -269,5 +269,5 @@ nothing — recreate it and re-fund.
 
 - [Headless testnet verification](headless-testnet-verification.md) — in-process, seed-phrase dApp verification (the lighter alternative).
 - [xl1-testing](SKILL.md) — the testing barrel this approach belongs to.
-- [xl1-knowledge / Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway-node.md) — programmatic gateway construction. Note the SDK's `DefaultNetworks` id for the same testnet is `sequence` (the standalone CLI names it `xl1-sequence`); the RPC URL is identical.
-- [xl1-knowledge / Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md) — networks table, transaction methods, units (AttoXL1).
+- [xl1-knowledge / Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — programmatic gateway construction. Note the SDK's `DefaultNetworks` id for the same testnet is `sequence` (the standalone CLI names it `xl1-sequence`); the RPC URL is identical.
+- [xl1-knowledge / Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) — networks table, transaction methods, units (AttoXL1).

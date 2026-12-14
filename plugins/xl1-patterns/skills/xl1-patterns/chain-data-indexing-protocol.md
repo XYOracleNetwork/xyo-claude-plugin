@@ -8,9 +8,9 @@ Conceptual rules for retrieving, filtering, and watching application-specific da
 This file is environment-agnostic. It documents schemas, anchoring choices, and scan strategies that both clients and services rely on. The two role files apply these rules to their respective deployment contexts.
 
 **Builds on:**
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md) — DataLakeViewer, reads by hash (`get(hashes)`), REST datalake endpoints
-- [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md) — payloads, schemas, hashing
-- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md) — env-agnostic gateway reference + recipes (viewer API, transports, transactions, datalake access, finalized block stream)
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — DataLakeViewer, reads by hash (`get(hashes)`), REST datalake endpoints
+- [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md) — payloads, schemas, hashing
+- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) — env-agnostic gateway reference + recipes (viewer API, transports, transactions, datalake access, finalized block stream)
 
 ---
 
@@ -49,7 +49,7 @@ version suffixes. Use root hashes for new application references/commitments;
 ordinal sentinel derivation examples later in this document retain that shipped
 protocol's prescribed data hash. Root/data hash substitution is not a migration.
 
-Follow the schema naming conventions from [XYO Best Practices](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md). Use a shared namespace for your app:
+Follow the schema naming conventions from [XYO Best Practices](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md). Use a shared namespace for your app:
 
 ```ts
 import { asSchema } from '@xyo-network/sdk'
@@ -61,7 +61,7 @@ const MoveSchema = asSchema('com.example.rps.move', true)
 const ResultSchema = asSchema('com.example.rps.result', true)
 ```
 
-Define payload types using the [Zod-first pattern](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/development.md):
+Define payload types using the [Zod-first pattern](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/development.md):
 
 ```ts
 import { zodIsFactory, zodAsFactory, zodToFactory } from '@ariestools/sdk'
@@ -84,7 +84,7 @@ export const toMovePayload = zodToFactory(MovePayloadZod, 'toMovePayload')
 
 ## Step 2: Submit Application Data
 
-Application data goes in the `offChain` parameter of `addPayloadsToChain`, but **the wallet does not persist off-chain payloads to the dApp's datalake automatically** (see [Datalakes — Two Independent Datalake Clients](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md)). The dApp must insert payloads into its own datalake before submitting the transaction:
+Application data goes in the `offChain` parameter of `addPayloadsToChain`, but **the wallet does not persist off-chain payloads to the dApp's datalake automatically** (see [Datalakes — Two Independent Datalake Clients](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md)). The dApp must insert payloads into its own datalake before submitting the transaction:
 
 ```ts
 import { PayloadBuilder } from '@xyo-network/sdk'
@@ -297,7 +297,7 @@ await datalakeRunner.insert([content, witness[0]])
 const [txHash] = await gateway.addPayloadsToChain([witness[0]], [content])
 ```
 
-`.signers([...])` needs every private key in one process. When the parties sign in separate processes, reserve each remote party's slot with `.participant(s)` and have each party fill its own slot with `cosignBoundWitness` — see [Protocol Primitives — Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
+`.signers([...])` needs every private key in one process. When the parties sign in separate processes, reserve each remote party's slot with `.participant(s)` and have each party fill its own slot with `cosignBoundWitness` — see [Protocol Primitives — Parties in separate processes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning).
 
 **Properties.** BoundWitness is first-class at block level, signed by all listed parties. 2+ payloads of gas. Co-signers' signatures are part of the on-chain commitment, separate from the gas payer's transaction signature.
 
@@ -315,7 +315,7 @@ Add the application schema directly to `AllowedBlockPayloadSchemas` so it can ap
 
 ### Via Viewer API — Transaction-Centric Queries
 
-Chain state is read through sub-viewers on `gateway.connection.viewer`. `connection.viewer` is typed `XyoViewer | undefined` — always guard with `?.` or an explicit null check. See [Gateway — Viewer API](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md) for the full method-by-method reference.
+Chain state is read through sub-viewers on `gateway.connection.viewer`. `connection.viewer` is typed `XyoViewer | undefined` — always guard with `?.` or an explicit null check. See [Gateway — Viewer API](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) for the full method-by-method reference.
 
 Use the transaction sub-viewer when you need full transaction context (who signed, when, block number), then fetch the off-chain payloads it references from your datalake:
 
@@ -336,7 +336,7 @@ const moveHashes = bw.payload_hashes.filter((_, i) => bw.payload_schemas[i] === 
 const moves = (await datalakeViewer.get(moveHashes)).filter(isMovePayload)
 ```
 
-`transaction.byHash` gives you the transaction context and its on-chain payloads, but not the off-chain payloads it references: no `connection.viewer` read fetches from a datalake (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). Take their hashes from `payload_hashes[]` — the parallel `payload_schemas[]` says which is which — and read the bodies from your datalake by hash. Block-level reads work the same way; see below.
+`transaction.byHash` gives you the transaction context and its on-chain payloads, but not the off-chain payloads it references: no `connection.viewer` read fetches from a datalake (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). Take their hashes from `payload_hashes[]` — the parallel `payload_schemas[]` says which is which — and read the bodies from your datalake by hash. Block-level reads work the same way; see below.
 
 ### Via the Payloads Index — Schema Lookup Without a Block Walk
 
@@ -346,7 +346,7 @@ maps every schema, application schemas included, to the block, carrier,
 over thousands of blocks replaces the per-block scan below.
 
 The construction recipe, the trust rules and the freshness checks are in
-[Published Indexes — Payloads Index](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema).
+[Published Indexes — Payloads Index](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema).
 The shape is always the same:
 
 1. Read `watermark()` and clamp your range to `watermark.block`.
@@ -365,7 +365,7 @@ When there is no published payloads index (a local chain), or to cover blocks
 past the index watermark, find all payloads of a given type by walking the chain
 with a two-step pattern: each block read returns the on-chain `TransactionBoundWitness` instances, and you fetch the referenced off-chain payloads by hash in a follow-up call.
 
-`viewer.block.blockByNumber(n)` returns the block's **on-chain payloads only** — `BlockBoundWitness`, `TransactionBoundWitness` instances, `transfer`, `time`. The off-chain payloads referenced in each `TransactionBoundWitness.payload_hashes[]` are **not** included, even with a datalake configured. See [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow) for why.
+`viewer.block.blockByNumber(n)` returns the block's **on-chain payloads only** — `BlockBoundWitness`, `TransactionBoundWitness` instances, `transfer`, `time`. The off-chain payloads referenced in each `TransactionBoundWitness.payload_hashes[]` are **not** included, even with a datalake configured. See [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow) for why.
 
 To find application-schema payloads from a block walk, scan each transaction's parallel `payload_hashes[]` / `payload_schemas[]` arrays for the schemas you care about, then fetch the matching hashes from your datalake with `datalakeViewer.get(hashes)` (the viewer constructed above, on `DATALAKE_ENDPOINT`):
 
@@ -403,7 +403,7 @@ for (let n = lastSeenBlock + 1; n <= head; n++) {
 
 This is the same engine that drives Strategy 1 below — see [Polling for New Data](#polling-for-new-data) for the React/incremental version. For multi-player dApps, the walk runs in the [service indexer](chain-data-indexing-service.md) and the browser reads its `/api/*` results, paired with a local payload store for immediate UI updates — see [In-Page Data Lakes — dApp State Management](in-page-datalakes.md).
 
-**Why not `RestDataLakeViewer.next({ allowedSchemas })`?** The datalake is a content-addressed blob store, not a queryable index. Remote XL1 datalakes do not implement cursor pagination, so `.next()` returns an unbounded scan with no chain context (no block number, no signer, no finalization guarantee) and silently scales poorly. Iterate the chain to find what to look for, then read the datalake by hash — see [Datalakes — How to read](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/datalakes.md).
+**Why not `RestDataLakeViewer.next({ allowedSchemas })`?** The datalake is a content-addressed blob store, not a queryable index. Remote XL1 datalakes do not implement cursor pagination, so `.next()` returns an unbounded scan with no chain context (no block number, no signer, no finalization guarantee) and silently scales poorly. Iterate the chain to find what to look for, then read the datalake by hash — see [Datalakes — How to read](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md).
 
 ### Via Payload Hash — Direct Lookup
 
@@ -457,7 +457,7 @@ The chain accepts arbitrary bytes for any schema, including before your applicat
 
 **Heuristic.** If your dApp invented the schema, data older than your dApp can't be your dApp's data. Whatever those bytes are — random collisions, independent dApps that picked the same schema name, accidental writes — they're not part of your application's state. Ignore them.
 
-**The schema name is a tag, not a complete validator.** Another party can use the same name with the wrong fields or an unsupported revision. Use a Zod-factory guard derived from a version-aware definition (`PayloadZodLooseOfSchema` / `PayloadZodStrictOfSchema` plus fields) to check identifier, supported effective `$version`, and shape. Validate original version metadata before projection; never retry an unsupported shape as an older revision. Cache by root hash and applicable policy, not data hash alone. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/payload-schema-evolution.md).
+**The schema name is a tag, not a complete validator.** Another party can use the same name with the wrong fields or an unsupported revision. Use a Zod-factory guard derived from a version-aware definition (`PayloadZodLooseOfSchema` / `PayloadZodStrictOfSchema` plus fields) to check identifier, supported effective `$version`, and shape. Validate original version metadata before projection; never retry an unsupported shape as an older revision. Cache by root hash and applicable policy, not data hash alone. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md).
 
 **Beyond shape: referential integrity.** Some checks Zod can't see — *"this payload references hash H — does H actually exist on chain?"*, *"this transfer claims a previous owner — does the ownership ledger agree?"* — belong in a sanity-check pass after Zod. Treat referential integrity as part of the read pipeline, not as ad-hoc assertions sprinkled into business logic.
 
@@ -697,7 +697,7 @@ as a full walk, because the blocks the index skips carry nothing your handlers
 read. If the index ever omitted a payload, the state would diverge from the
 chain. So a reference indexer keeps the full walk as its correctness check, and
 uses the guided walk to backfill quickly. See
-[Published Indexes — Trust](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xl1-knowledge/indexes.md#trust).
+[Published Indexes — Trust](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/indexes.md#trust).
 
 **When to use.** Any indexer that derives global state. Required for ledger correctness, ownership maps, supply tracking. The chain's authoritative indexing model.
 
@@ -799,7 +799,7 @@ The single `Transfer` payload carries both recipients via the `transfers` map �
 - **Strategy 1+3 indexers** read `tx.from` from the `TransactionBoundWitness` directly. This is the canonical authorship field and it works uniformly for *every* application payload in the transaction — payloads with sentinel transfers and payloads without.
 - **Strategy 4 chain-native consumers** read `transfer.from` because that's what `accountBalanceHistory` returns directly in the `[block, tx, transfer]` tuple, whose `tx` may be `null`. They never need per-transaction signer refs.
 
-Both arrive at the same minter address. The substrate's reference indexer prefers `tx.from` because authorship is structural to the BoundWitness, not declarative content of a payload field — see [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.47/skills/xyo-knowledge/best-practices.md). Don't read `transfer.from` from your global indexer just because it's there; reach for the BoundWitness signer.
+Both arrive at the same minter address. The substrate's reference indexer prefers `tx.from` because authorship is structural to the BoundWitness, not declarative content of a payload field — see [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md). Don't read `transfer.from` from your global indexer just because it's there; reach for the BoundWitness signer.
 
 ---
 
