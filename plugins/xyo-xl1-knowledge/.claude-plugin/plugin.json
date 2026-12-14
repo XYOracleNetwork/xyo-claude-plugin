@@ -1,0 +1,23 @@
+{
+  "name": "xyo-xl1-knowledge",
+  "version": "1.1.47",
+  "description": "XYO protocol and XL1 blockchain knowledge: payloads, bound witnesses, schemas, modules, accounts and protocol test vectors, plus the XL1 chain, gateway (generic, browser and Node), FinalizedBlockStream, datalakes, published indexes, identity and the browser wallet.",
+  "author": {
+    "name": "XYO Foundation",
+    "email": "support@xylabs.com",
+    "url": "https://github.com/XYOracleNetwork"
+  },
+  "homepage": "https://github.com/XYOracleNetwork/xyo-skills",
+  "repository": "https://github.com/XYOracleNetwork/xyo-skills",
+  "license": "LGPL-3.0-only",
+  "keywords": [
+    "xyo",
+    "xl1",
+    "blockchain",
+    "payloads",
+    "bound-witness",
+    "gateway",
+    "datalakes"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

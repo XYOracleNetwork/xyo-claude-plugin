@@ -6,17 +6,17 @@
   },
   "metadata": {
     "description": "XYO and XL1 agent skills for building dApps on the XL1 blockchain: a planning wizard, project scaffolding (React + indexer service, or the dapp-kit headless runtime), prescriptive design patterns, XL1 chain and gateway knowledge, XYO primitives, and testing with a dApp Definition of Done. Requires companion ariestools-skills for xy-development and xy-toolchain.",
-    "version": "1.1.46"
+    "version": "1.1.47"
   },
   "plugins": [
     {
       "name": "xyo-skills",
       "description": "XYO and XL1 agent skills for building dApps on the XL1 blockchain: a planning wizard, project scaffolding (React + indexer service, or the dapp-kit headless runtime), prescriptive design patterns, XL1 chain and gateway knowledge, XYO primitives, and testing with a dApp Definition of Done. Requires companion ariestools-skills for xy-development and xy-toolchain.",
-      "version": "1.1.46",
+      "version": "1.1.47",
       "author": {
         "name": "XYO Foundation"
       },
-      "source": "./",
+      "source": "./plugins/xyo-skills",
       "category": "developer-tools",
       "tags": [
         "xl1",
@@ -41,6 +41,110 @@
         "commit-reveal",
         "indexing",
         "statement-graph"
+      ]
+    },
+    {
+      "name": "xyo-xl1-knowledge",
+      "description": "XYO protocol and XL1 blockchain knowledge: payloads, bound witnesses, schemas, modules, accounts and protocol test vectors, plus the XL1 chain, gateway (generic, browser and Node), FinalizedBlockStream, datalakes, published indexes, identity and the browser wallet.",
+      "version": "1.1.47",
+      "author": {
+        "name": "XYO Foundation"
+      },
+      "source": "./plugins/xyo-xl1-knowledge",
+      "category": "developer-tools",
+      "tags": [
+        "xyo",
+        "xl1",
+        "blockchain",
+        "payloads",
+        "bound-witness",
+        "gateway",
+        "datalakes"
+      ],
+      "keywords": [
+        "xyo",
+        "xl1",
+        "blockchain",
+        "payloads",
+        "bound-witness",
+        "gateway",
+        "datalakes"
+      ]
+    },
+    {
+      "name": "xl1-patterns",
+      "description": "Prescriptive design patterns for XL1 dApps: multi-party architecture principles, wallet connection, chain data indexing, commit-reveal, in-page datalakes, prediction markets, atomic exchange, inscriptions, fungible tokens, Statement Graph and Event Kit wakes.",
+      "version": "1.1.47",
+      "author": {
+        "name": "XYO Foundation"
+      },
+      "source": "./plugins/xl1-patterns",
+      "category": "developer-tools",
+      "tags": [
+        "xl1",
+        "dapp",
+        "design-patterns",
+        "commit-reveal",
+        "indexing",
+        "statement-graph"
+      ],
+      "keywords": [
+        "xl1",
+        "dapp",
+        "design-patterns",
+        "commit-reveal",
+        "indexing",
+        "statement-graph"
+      ]
+    },
+    {
+      "name": "xl1-dapp-workflow",
+      "description": "The XL1 dApp workflow: a planning wizard that turns a vague request into a spec, headless dApp contracts with @xyo-network/dapp-kit, testing against local chains and the Sequence testnet with a dApp Definition of Done, and the structure of XYO sub-protocol repositories.",
+      "version": "1.1.47",
+      "author": {
+        "name": "XYO Foundation"
+      },
+      "source": "./plugins/xl1-dapp-workflow",
+      "category": "developer-tools",
+      "tags": [
+        "xl1",
+        "dapp",
+        "dapp-kit",
+        "testing",
+        "planning",
+        "sub-protocol"
+      ],
+      "keywords": [
+        "xl1",
+        "dapp",
+        "dapp-kit",
+        "testing",
+        "planning",
+        "sub-protocol"
+      ]
+    },
+    {
+      "name": "xl1-scaffold",
+      "description": "Scaffolds a new XL1 app: a React dApp, an xl1-service backend, a plain Node service or CLI, or a full-stack pnpm monorepo, with dependencies, TypeScript, ESLint and a smoke test wired up. Ships the scaffold runtime (Node.js).",
+      "version": "1.1.47",
+      "author": {
+        "name": "XYO Foundation"
+      },
+      "source": "./plugins/xl1-scaffold",
+      "category": "developer-tools",
+      "tags": [
+        "xl1",
+        "scaffold",
+        "react",
+        "node",
+        "monorepo"
+      ],
+      "keywords": [
+        "xl1",
+        "scaffold",
+        "react",
+        "node",
+        "monorepo"
       ]
     }
   ]
