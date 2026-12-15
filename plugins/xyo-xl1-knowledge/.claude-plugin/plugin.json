@@ -1,6 +1,7 @@
 {
   "name": "xyo-xl1-knowledge",
-  "version": "1.1.50",
+  "displayName": "XYO XL1 Knowledge",
+  "version": "1.1.51",
   "description": "XYO protocol and XL1 blockchain knowledge: payloads, bound witnesses, schemas, modules, accounts and protocol test vectors, plus the XL1 chain, gateway (generic, browser and Node), FinalizedBlockStream, datalakes, published indexes, identity and the browser wallet.",
   "author": {
     "name": "XYO Foundation",

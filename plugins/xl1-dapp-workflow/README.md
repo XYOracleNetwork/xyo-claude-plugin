@@ -1,4 +1,4 @@
-# xl1-dapp-workflow
+# XL1 dApp Workflow
 
 The XL1 dApp workflow: a planning wizard that turns a vague request into a spec, headless dApp contracts with @xyo-network/dapp-kit, testing against local chains and the Sequence testnet with a dApp Definition of Done, and the structure of XYO sub-protocol repositories.
 

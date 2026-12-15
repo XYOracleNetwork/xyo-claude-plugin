@@ -1,4 +1,4 @@
-# xl1-patterns
+# XL1 Patterns
 
 Prescriptive design patterns for XL1 dApps: multi-party architecture principles, wallet connection, chain data indexing, commit-reveal, in-page datalakes, prediction markets, atomic exchange, inscriptions, fungible tokens, Statement Graph and Event Kit wakes.
 

@@ -1,4 +1,4 @@
-# xyo-xl1-knowledge
+# XYO XL1 Knowledge
 
 XYO protocol and XL1 blockchain knowledge: payloads, bound witnesses, schemas, modules, accounts and protocol test vectors, plus the XL1 chain, gateway (generic, browser and Node), FinalizedBlockStream, datalakes, published indexes, identity and the browser wallet.
 

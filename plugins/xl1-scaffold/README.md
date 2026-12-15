@@ -1,4 +1,4 @@
-# xl1-scaffold
+# XL1 Scaffold
 
 Scaffolds a new XL1 app: a React dApp, an xl1-service backend, a plain Node service or CLI, or a full-stack pnpm monorepo, with dependencies, TypeScript, ESLint and a smoke test wired up. Ships the scaffold runtime (Node.js).
 
