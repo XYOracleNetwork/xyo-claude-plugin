@@ -1,6 +1,6 @@
 {
   "name": "xl1-scaffold",
-  "version": "1.1.48",
+  "version": "1.1.49",
   "description": "Scaffolds a new XL1 app: a React dApp, an xl1-service backend, a plain Node service or CLI, or a full-stack pnpm monorepo, with dependencies, TypeScript, ESLint and a smoke test wired up. Ships the scaffold runtime (Node.js).",
   "author": {
     "name": "XYO Foundation",
@@ -16,9 +16,6 @@
     "react",
     "node",
     "monorepo"
-  ],
-  "dependencies": [
-    "xl1-dapp-workflow"
   ],
   "icon": "./.claude-plugin/icon.png"
 }

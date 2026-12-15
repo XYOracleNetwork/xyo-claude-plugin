@@ -1,6 +1,6 @@
 {
   "name": "xl1-dapp-workflow",
-  "version": "1.1.48",
+  "version": "1.1.49",
   "description": "The XL1 dApp workflow: a planning wizard that turns a vague request into a spec, headless dApp contracts with @xyo-network/dapp-kit, testing against local chains and the Sequence testnet with a dApp Definition of Done, and the structure of XYO sub-protocol repositories.",
   "author": {
     "name": "XYO Foundation",
@@ -17,10 +17,6 @@
     "testing",
     "planning",
     "sub-protocol"
-  ],
-  "dependencies": [
-    "xyo-xl1-knowledge",
-    "xl1-patterns"
   ],
   "icon": "./.claude-plugin/icon.png"
 }

@@ -6,7 +6,7 @@ description: >-
   a worked example, and implementation package boundaries. A specification-only
   draft and Statement Graph, an implemented protocol, illustrate both stages.
 metadata:
-  version: 1.1.48 # x-release-please-version
+  version: 1.1.49 # x-release-please-version
   layer: 10
 ---
 
@@ -21,10 +21,10 @@ Use this skill when two producers or readers need to agree on the meaning of the
 
 ## Skill layers
 
-- **Builds on:** [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/SKILL.md) (3) for payloads, hashes and Bound Witnesses, [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/SKILL.md) (4) for XL1 transactions, blocks and finality, and [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2) for development and toolchain conventions.
+- **Builds on:** [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/SKILL.md) (3) for payloads, hashes and Bound Witnesses, [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/SKILL.md) (4) for XL1 transactions, blocks and finality, and [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2) for development and toolchain conventions.
 - **Hands off to:** none
 
-For an application using existing protocol rules, see [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md). For headless tests of a running implementation, see [xl1-testing](../xl1-testing/SKILL.md).
+For an application using existing protocol rules, see [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md). For headless tests of a running implementation, see [xl1-testing](../xl1-testing/SKILL.md).
 
 ## What every sub-protocol needs
 
@@ -63,4 +63,4 @@ Let the code's responsibilities determine the package map. Statement Graph illus
 
 Map actual package responsibilities and exclusions in the README. Document the commands the implementation uses. For example, an implementation might refresh pinned fixtures through a script, run its regular tests in Node and a browser, and invoke a live dev-chain suite separately.
 
-Test the guarantees the paper makes. For a reader that promises resumable replay, compare a full scan with a resumed scan over the same evidence, including the availability of optional bodies if that affects the result. Passing one implementation's vectors supports a claim about that implementation. An interoperability claim needs separately written implementations to agree on the same evidence. A live-chain claim needs observations from the identified network. For upstream XYO hashing, signing, and Bound Witness baselines use the [XYO Shared Test Vectors](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/vectors.md); for upstream XL1 chain, RPC, and browser-wallet baselines use the [XL1 Shared Test Vectors](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/vectors.md).
+Test the guarantees the paper makes. For a reader that promises resumable replay, compare a full scan with a resumed scan over the same evidence, including the availability of optional bodies if that affects the result. Passing one implementation's vectors supports a claim about that implementation. An interoperability claim needs separately written implementations to agree on the same evidence. A live-chain claim needs observations from the identified network. For upstream XYO hashing, signing, and Bound Witness baselines use the [XYO Shared Test Vectors](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/vectors.md); for upstream XL1 chain, RPC, and browser-wallet baselines use the [XL1 Shared Test Vectors](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/vectors.md).

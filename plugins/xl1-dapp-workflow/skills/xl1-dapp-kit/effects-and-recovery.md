@@ -29,4 +29,4 @@ Journal implementations come from host packages: `FileEffectReceiptJournal` (`@x
 | Put signing keys in the UI process “for convenience” | Host-held keys; UI is a client |
 | Ignore inclusion/finality after broadcast | Drive stages to the profile’s required horizon |
 
-For chain access rules themselves, still obey [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) (no raw RPC / no Ethereum SDKs against XL1).
+For chain access rules themselves, still obey [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) (no raw RPC / no Ethereum SDKs against XL1).

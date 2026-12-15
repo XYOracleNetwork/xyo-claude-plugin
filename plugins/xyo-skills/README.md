@@ -2,7 +2,7 @@
 
 XYO and XL1 agent skills for building dApps on the XL1 blockchain: a planning wizard, project scaffolding (React + indexer service, or the dapp-kit headless runtime), prescriptive design patterns, XL1 chain and gateway knowledge, XYO primitives, and testing with a dApp Definition of Done. Requires companion ariestools-skills for xy-development and xy-toolchain.
 
-This plugin ships no skills of its own. Installing it installs every plugin in the XYO skill set:
+This plugin ships no skills of its own. Installing it from this marketplace installs every plugin in the XYO skill set:
 
 - `xyo-xl1-knowledge` — XYO protocol and XL1 blockchain knowledge: payloads, bound witnesses, schemas, modules, accounts and protocol test vectors, plus the XL1 chain, gateway (generic, browser and Node), FinalizedBlockStream, datalakes, published indexes, identity and the browser wallet.
 - `xl1-patterns` — Prescriptive design patterns for XL1 dApps: multi-party architecture principles, wallet connection, chain data indexing, commit-reveal, in-page datalakes, prediction markets, atomic exchange, inscriptions, fungible tokens, Statement Graph and Event Kit wakes.

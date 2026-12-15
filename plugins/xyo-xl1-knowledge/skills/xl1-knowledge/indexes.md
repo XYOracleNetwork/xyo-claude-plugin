@@ -16,7 +16,7 @@ against the chain.
 
 A plain local `xl1 start` publishes none of these families. On a local chain,
 use the block walk in
-[Chain Data Indexing — Protocol § Via Block Walk](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-protocol.md#via-block-walk--schema-discovery-from-the-chain).
+[Chain Data Indexing — Protocol § Via Block Walk](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-protocol.md#via-block-walk--schema-discovery-from-the-chain).
 
 ---
 

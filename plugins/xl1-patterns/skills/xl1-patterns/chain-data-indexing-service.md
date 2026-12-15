@@ -6,10 +6,10 @@ How to run a chain data indexer as a long-lived service: process model, state pe
 
 **Builds on:**
 - [Chain Data Indexing — Protocol](chain-data-indexing-protocol.md) — conceptual rules (finalized vs latest, scan strategies, schemas)
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — server-side gateway construction (`GatewayBuilder` + `.account(account).buildRunner()`)
-- [Gateway — Finalized block stream](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#finalized-block-stream) — ordered gap-aware finalized delivery (`FinalizedBlockStream`)
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — where the indexer fetches off-chain bodies by hash (the gateway viewer never reads from a datalake)
-- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md) — canonical backend identity for signer indexers (`generateXyoBaseWalletFromPhrase` + `derivePath('<index>')`); the lower-level [Identity & Signing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/identity.md) is for XYO primitives only
+- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — server-side gateway construction (`GatewayBuilder` + `.account(account).buildRunner()`)
+- [Gateway — Finalized block stream](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#finalized-block-stream) — ordered gap-aware finalized delivery (`FinalizedBlockStream`)
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) — where the indexer fetches off-chain bodies by hash (the gateway viewer never reads from a datalake)
+- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) — canonical backend identity for signer indexers (`generateXyoBaseWalletFromPhrase` + `derivePath('<index>')`); the lower-level [Identity & Signing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/identity.md) is for XYO primitives only
 
 ---
 
@@ -80,7 +80,7 @@ for await (const { block } of stream.blocks({ after })) {
 
 `blocks()` yields `{ block, head }` events, not bare blocks — `block` is a `SignedHydratedBlockWithHashMeta` (`block[0]._hash`, `block[0].block`), and `head` is the finalized head number observed at emission (`head > block[0].block` means still catching up). Resume is a verified splice: the first delivered block's `previous` must equal `after`, or the iteration throws `FinalizedBlockStreamDesyncError`.
 
-Do **not** use deprecated `headUpdated` viewer events as the sync driver — they are unordered head signals. Full API: [Gateway — Finalized block stream](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#finalized-block-stream).
+Do **not** use deprecated `headUpdated` viewer events as the sync driver — they are unordered head signals. Full API: [Gateway — Finalized block stream](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#finalized-block-stream).
 
 ```ts
 import { asXL1BlockNumber } from '@xyo-network/xl1-sdk'
@@ -187,7 +187,7 @@ off to the finalized stream after the watermark block, and steady state stays
 forward and in order. Keep the full forward walk available
 as the correctness check for a reference indexer. See
 [Chain Data Indexing — Protocol § Strategy 1](chain-data-indexing-protocol.md#strategy-1-global-block-walk-forward-iteration)
-and [Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/indexes.md).
+and [Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/indexes.md).
 
 This is complementary to floor block, not an alternative. The floor decides *which* blocks are in scope; backfill decides *how* to traverse the in-scope range when its size makes a single forward pass unworkable. A bounded dApp's floor is its captured `INDEXER_FLOOR_BLOCK` and the in-scope range is usually small enough that backfill isn't worth the complexity. Substrate-shaped indexers (where `floorBlock = 0` is permanent) are the typical place backfill earns its complexity.
 
@@ -249,7 +249,7 @@ Field guarantees:
 
 For multi-indexer services, namespace per indexer: `/api/games/status`, `/api/leaderboard/status`, etc. Each indexer maintains its own `lastProcessedBlock` and reports its own watermark.
 
-This endpoint closes the loop with [Headless Verification — Verifying Derived State Through the Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-testing/headless-testnet-verification.md#verifying-derived-state-through-the-service). The verify script polls `/api/indexer/status` until `lastIndexedBlock >= blockContaining(txHash)` *and* `viewer.finalization.headNumber() >= blockContaining(txHash)`, then asserts the application surface reflects the expected state. Without this endpoint, the verify script cannot make that assertion programmatically — and the agent falls back to rationalizing empty indexer results as "Sequence is slow." See [Debugging an Empty Indexer](#debugging-an-empty-indexer) for the diagnostic that replaces that rationalization.
+This endpoint closes the loop with [Headless Verification — Verifying Derived State Through the Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-testing/headless-testnet-verification.md#verifying-derived-state-through-the-service). The verify script polls `/api/indexer/status` until `lastIndexedBlock >= blockContaining(txHash)` *and* `viewer.finalization.headNumber() >= blockContaining(txHash)`, then asserts the application surface reflects the expected state. Without this endpoint, the verify script cannot make that assertion programmatically — and the agent falls back to rationalizing empty indexer results as "Sequence is slow." See [Debugging an Empty Indexer](#debugging-an-empty-indexer) for the diagnostic that replaces that rationalization.
 
 ---
 
@@ -259,10 +259,10 @@ Some patterns require the indexer to **also act as an authoritative signer** —
 
 The indexer is then both a *reader* (deriving state from the chain) and a *writer* (submitting transactions back). This shifts requirements:
 
-- **Key custody.** The signing key is loaded at startup (env var holding a seed phrase, or HSM-backed). Use the canonical backend pattern: `generateXyoBaseWalletFromPhrase(mnemonic)` then `derivePath('0')` to get an `AccountInstance`, which goes straight to `GatewayBuilder.account(...)` before `.buildRunner()` — see [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md) and [Node Gateway — Write-capable gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md#write-capable-gateway-runner). This produces the same default address that MetaMask and the XYO browser extension show for the seed, so an operator can inspect balances and signing identity in either place.
+- **Key custody.** The service is given its signing key at startup by whoever deploys it (or signs through an HSM); it never generates or stores one itself. Use the canonical backend pattern: `generateXyoBaseWalletFromPhrase(mnemonic)` then `derivePath('0')` to get an `AccountInstance`, which goes straight to `GatewayBuilder.account(...)` before `.buildRunner()` — see [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) and [Node Gateway — Write-capable gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md#write-capable-gateway-runner). This produces the same default address that MetaMask and the XYO browser extension show for the seed, so an operator can inspect balances and signing identity in either place.
 - **Idempotency on the write side.** A submitted transaction may be observed by the indexer's own sync loop; the application logic must not double-submit. Track submitted-transaction hashes in state.
 - **Restart safety.** A signer that crashes mid-decision must not re-submit on restart. Persist intent (decided to settle X) before submitting; on restart, check whether the chain already contains the result before retrying.
-- **Durable submission.** `addPayloadsToChain` is not a crash-safe boundary — it signs and broadcasts in one call, and a retry signs a different transaction. Submit through the phased API instead: `buildXl1Transaction` → `signXl1Transaction` (or `createSignedXl1TransactionEvidence` for a reloaded transaction) → persist the signed evidence → `writeXl1TransactionContent` → `broadcastXl1Transaction` → `observeXl1TransactionInclusion` / `observeXl1TransactionFinality`. See [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#durable-submission).
+- **Durable submission.** `addPayloadsToChain` is not a crash-safe boundary — it signs and broadcasts in one call, and a retry signs a different transaction. Submit through the phased API instead: `buildXl1Transaction` → `signXl1Transaction` (or `createSignedXl1TransactionEvidence` for a reloaded transaction) → persist the signed evidence → `writeXl1TransactionContent` → `broadcastXl1Transaction` → `observeXl1TransactionInclusion` / `observeXl1TransactionFinality`. See [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#durable-submission).
 - **No separate datalake insert.** A runner built with `new GatewayBuilder()…dataLakeEndpoint(url)…buildRunner()` already writes each transaction's off-chain content to that datalake before broadcast, so the explicit `datalakeRunner.insert(...)` from [Protocol § Step 2](chain-data-indexing-protocol.md#step-2-submit-application-data) is redundant here; on the phased path, `writeXl1TransactionContent` is that write.
 
 ---
@@ -300,7 +300,7 @@ When the indexer's API returns empty for state you know was submitted on chain, 
 
 ### "It's just Sequence finalization lag" is a false-comfort hypothesis
 
-Sequence's slower finalization cadence is documented elsewhere in this skill stack (see [Gateway — `confirmSubmittedTransaction`](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#submitting-transactions) for the 30 × 10s budget). That makes "the indexer just hasn't caught up yet" feel like a plausible explanation when the indexer reports zero state. **It is not, when the watermark is past the tx block.**
+Sequence's slower finalization cadence is documented elsewhere in this skill stack (see [Gateway — `confirmSubmittedTransaction`](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#submitting-transactions) for the 30 × 10s budget). That makes "the indexer just hasn't caught up yet" feel like a plausible explanation when the indexer reports zero state. **It is not, when the watermark is past the tx block.**
 
 Read both watermarks before reaching for any network-slowness explanation:
 
@@ -344,12 +344,12 @@ console.log('datalake returns app payload:', fromDatalake.length > 0)  // → tr
 
 On Mainnet and Sequence, the published payloads index gives an independent third
 view. `locators(appSchema, asXL1BlockRange([blockOfTx, blockOfTx], true))` (see
-[Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema))
+[Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema))
 should name the transaction as the carrier, with `appPayloadHash` at its
 `payloadIndex`, once the index watermark passes `blockOfTx`. If it does, the
 chain holds the payload and the fault is in the indexer.
 
-If a transaction in the block references the hash and the datalake returns the application payload, but `block[1]` does not contain it, the indexer is built around the assumption that gateway reads transparently hydrate off-chain payloads — they do not; neither block reads nor `viewer.block.payloadsByHash` consult a datalake (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). The fix is the two-step pattern from [Chain Data Indexing — Protocol § Via Block Walk](chain-data-indexing-protocol.md#via-block-walk--schema-discovery-from-the-chain): scan each `TransactionBoundWitness.payload_schemas[]` for matching schemas, gather the parallel `payload_hashes[]`, then fetch the bodies with `datalakeViewer.get(hashes)`. If the datalake returns nothing for the hash, the body never reached the endpoint the indexer reads — point the submit path's datalake writes and the indexer's `datalakeViewer` at the same datalake.
+If a transaction in the block references the hash and the datalake returns the application payload, but `block[1]` does not contain it, the indexer is built around the assumption that gateway reads transparently hydrate off-chain payloads — they do not; neither block reads nor `viewer.block.payloadsByHash` consult a datalake (see [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow)). The fix is the two-step pattern from [Chain Data Indexing — Protocol § Via Block Walk](chain-data-indexing-protocol.md#via-block-walk--schema-discovery-from-the-chain): scan each `TransactionBoundWitness.payload_schemas[]` for matching schemas, gather the parallel `payload_hashes[]`, then fetch the bodies with `datalakeViewer.get(hashes)`. If the datalake returns nothing for the hash, the body never reached the endpoint the indexer reads — point the submit path's datalake writes and the indexer's `datalakeViewer` at the same datalake.
 
 ### The agent failure mode this section exists to break
 
@@ -364,9 +364,9 @@ This is also the canonical way to validate a fresh indexer deployment: submit on
 - [Chain Data Indexing — Protocol](chain-data-indexing-protocol.md) — conceptual rules (scan strategies, schema design, anchoring choices)
 - [Chain Data Indexing — Protocol § Floor Block](chain-data-indexing-protocol.md#floor-block) — bounded vs. unbounded postures and the agentic capture step
 - [Chain Data Indexing — Client](chain-data-indexing-client.md) — browser-side consumption of indexer output
-- [Headless dApp Verification — Verifying Derived State Through the Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-testing/headless-testnet-verification.md#verifying-derived-state-through-the-service) — the verify-script side of the progress endpoint contract
-- [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow) — block hydration is shallow; this is what the indexer's two-step walk has to compensate for
+- [Headless dApp Verification — Verifying Derived State Through the Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-testing/headless-testnet-verification.md#verifying-derived-state-through-the-service) — the verify-script side of the progress endpoint contract
+- [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow) — block hydration is shallow; this is what the indexer's two-step walk has to compensate for
 - [Inscription Substrate — Replay loop](inscription-substrate.md#replay-loop) — worked example of a global-walk indexer
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — server-side gateway construction (`GatewayBuilder` + `.account(account).buildRunner()`)
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — fetching off-chain bodies by hash with `createRestDataLakeViewer(endpoint).get(hashes)`
-- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md) — canonical backend identity if the indexer also signs; [Identity & Signing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/identity.md) covers the lower-level XYO primitives
+- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — server-side gateway construction (`GatewayBuilder` + `.account(account).buildRunner()`)
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) — fetching off-chain bodies by hash with `createRestDataLakeViewer(endpoint).get(hashes)`
+- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) — canonical backend identity if the indexer also signs; [Identity & Signing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/identity.md) covers the lower-level XYO primitives

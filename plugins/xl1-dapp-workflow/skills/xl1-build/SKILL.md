@@ -1,8 +1,8 @@
 ---
 name: xl1-build
-description: Interactive planning wizard for new XL1 dApps. Refines a vague or exploratory build request into a concrete spec (archetype, patterns, network, multi-party roles, runtime, headless verification) before any scaffolding runs. Activates when the user wants to build, design, or plan something on XL1 but hasn't fully specified what — phrases like "I want to build something on XL1", "help me design a dApp", "what could I build", or any "build me X on XL1" prompt where X is under-specified. Do NOT activate when the user has already given a concrete, complete spec (e.g., names the archetype, the patterns, the network) — defer directly to [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) in that case.
+description: Interactive planning wizard for new XL1 dApps. Refines a vague or exploratory build request into a concrete spec (archetype, patterns, network, multi-party roles, runtime, headless verification) before any scaffolding runs. Activates when the user wants to build, design, or plan something on XL1 but hasn't fully specified what — phrases like "I want to build something on XL1", "help me design a dApp", "what could I build", or any "build me X on XL1" prompt where X is under-specified. Do NOT activate when the user has already given a concrete, complete spec (e.g., names the archetype, the patterns, the network) — defer directly to [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) in that case.
 metadata:
-  version: 1.1.48 # x-release-please-version
+  version: 1.1.49 # x-release-please-version
   layer: 9
 ---
 
@@ -11,7 +11,7 @@ metadata:
 > **Part of the XYO plugin set.** Links to `github.com/XYOracleNetwork/xyo-skills/blob/…/skills/<skill>/…` point at skills shipped in other plugins of this set (`xl1-patterns`, `xl1-scaffold`, `xyo-xl1-knowledge`).
 > When that skill is installed, read its local copy of the file; fetch the URL only when it is not.
 
-This skill is the **planning front-end** to the scaffold. It runs a short, structured conversation with the user to turn an exploratory build request into a refined prompt that [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) can act on directly.
+This skill is the **planning front-end** to the scaffold. It runs a short, structured conversation with the user to turn an exploratory build request into a refined prompt that [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) can act on directly.
 
 Run this skill **before** the scaffold, not in parallel with it. The deliverable of this skill is a *refined prompt*, not a scaffolded project.
 
@@ -21,7 +21,7 @@ Run this skill **before** the scaffold, not in parallel with it. The deliverable
 
 This is **Layer 9** of the XYO skill stack: `xy-development` (1) → `xy-toolchain` (2) → `xyo-knowledge` (3) → `xl1-knowledge` (4) → `xl1-patterns` (5) → `xl1-dapp-kit` (6) → `xl1-testing` (7) → `xl1-scaffold` (8) → `xl1-build` (9).
 
-- **Builds on:** [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) (8), which executes the confirmed plan; [xl1-testing](../xl1-testing/SKILL.md) (7) for headless verification and the dApp Definition of Done; [xl1-dapp-kit](../xl1-dapp-kit/SKILL.md) (6) for the headless-runtime option; [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md) (5) for archetype patterns and architecture principles; [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/SKILL.md) (4) and [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/SKILL.md) (3) for concept questions the wizard does not answer; `xy-toolchain` and `xy-development` from [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2)
+- **Builds on:** [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) (8), which executes the confirmed plan; [xl1-testing](../xl1-testing/SKILL.md) (7) for headless verification and the dApp Definition of Done; [xl1-dapp-kit](../xl1-dapp-kit/SKILL.md) (6) for the headless-runtime option; [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md) (5) for archetype patterns and architecture principles; [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/SKILL.md) (4) and [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/SKILL.md) (3) for concept questions the wizard does not answer; `xy-toolchain` and `xy-development` from [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2)
 - **Hands off to:** none — the top of the stack
 
 ## When this skill activates
@@ -36,9 +36,9 @@ Activate when the user's request is **exploratory, vague, or under-specified**:
 
 Do **not** activate when:
 
-- The user has named the archetype, the fairness/timing constraints, and the patterns — that's already a concrete spec; hand directly to [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md)
-- The user is asking a *question* about XL1 (concepts, APIs) — that's [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/SKILL.md) or [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/SKILL.md)
-- The user is working in an existing project — that's [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md) (or a knowledge layer)
+- The user has named the archetype, the fairness/timing constraints, and the patterns — that's already a concrete spec; hand directly to [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md)
+- The user is asking a *question* about XL1 (concepts, APIs) — that's [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/SKILL.md) or [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/SKILL.md)
+- The user is working in an existing project — that's [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md) (or a knowledge layer)
 
 If the trigger is ambiguous (concrete enough to scaffold, vague enough to refine), ask **one** question: *"Do you want me to plan the dApp shape with you first, or do you have a concrete spec in mind already?"*
 
@@ -52,13 +52,13 @@ Ask **one** `AskUserQuestion` round with the archetype options below. Pick the 3
 
 | Archetype | Trigger phrases | Primary patterns |
 |---|---|---|
-| **Hidden-move multi-party game** | "rock paper scissors", "sealed bid", "simultaneous reveal", any game where seeing the opponent first would be unfair | [commit-reveal](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/commit-reveal.md), [chain-data-indexing-service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md), [in-page-datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/in-page-datalakes.md) |
-| **Prediction market / betting** | "prediction market", "betting on an outcome", "settle when X happens" | [commit-reveal-prediction-markets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/commit-reveal-prediction-markets.md) |
-| **Atomic exchange / escrow / swap** | "swap", "trade", "escrow", "neither party gets anything unless both commit" | [atomic-exchange](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/atomic-exchange.md) |
-| **Fungible token (XRC-20-style)** | "token", "ticker", "mint cap", "transferable balances" | [fungible-tokens](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/fungible-tokens.md), [inscription-substrate](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/inscription-substrate.md) |
-| **Inscription / NFT-like / collectible** | "ordinals", "NFT", "transferable owned objects", "on-chain artifact" | [inscription-substrate](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/inscription-substrate.md) |
-| **Indexer / dashboard / history browser** | "leaderboard", "browse past X", "search across blocks", read-only viewer | [chain-data-indexing-service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md), [in-page-datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/in-page-datalakes.md) |
-| **Wallet utility / one-shot interaction** | "send X to Y", "balance dashboard", "one-click contract call" | None beyond [browser-ux](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md) |
+| **Hidden-move multi-party game** | "rock paper scissors", "sealed bid", "simultaneous reveal", any game where seeing the opponent first would be unfair | [commit-reveal](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/commit-reveal.md), [chain-data-indexing-service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md), [in-page-datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/in-page-datalakes.md) |
+| **Prediction market / betting** | "prediction market", "betting on an outcome", "settle when X happens" | [commit-reveal-prediction-markets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/commit-reveal-prediction-markets.md) |
+| **Atomic exchange / escrow / swap** | "swap", "trade", "escrow", "neither party gets anything unless both commit" | [atomic-exchange](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/atomic-exchange.md) |
+| **Fungible token (XRC-20-style)** | "token", "ticker", "mint cap", "transferable balances" | [fungible-tokens](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/fungible-tokens.md), [inscription-substrate](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/inscription-substrate.md) |
+| **Inscription / NFT-like / collectible** | "ordinals", "NFT", "transferable owned objects", "on-chain artifact" | [inscription-substrate](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/inscription-substrate.md) |
+| **Indexer / dashboard / history browser** | "leaderboard", "browse past X", "search across blocks", read-only viewer | [chain-data-indexing-service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md), [in-page-datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/in-page-datalakes.md) |
+| **Wallet utility / one-shot interaction** | "send X to Y", "balance dashboard", "one-click contract call" | None beyond [browser-ux](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-ux.md) |
 | **Custom / not listed** | Anything else | Capture free-form description; reason from primitives |
 
 ### Phase 2 — Refine details for the chosen archetype
@@ -71,7 +71,7 @@ Each archetype has a fixed follow-up question set. Combine into a **single `AskU
 3. Should anyone be able to browse past games without a wallet? (Yes — read-only history / No — players only)
 4. Runtime? (see [Runtime question](#runtime-question))
 
-Reveal-deadline behavior is not asked: use the [commit-reveal](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/commit-reveal.md) default for games (an unrevealed commit forfeits), record it in `Notes:`, and let the user change it at the confirmation step.
+Reveal-deadline behavior is not asked: use the [commit-reveal](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/commit-reveal.md) default for games (an unrevealed commit forfeits), record it in `Notes:`, and let the user change it at the confirmation step.
 
 **Prediction market / betting**
 1. Who can resolve outcomes? (Configured authority list / DAO-style vote / Oracle)
@@ -105,7 +105,7 @@ Reveal-deadline behavior is not asked: use the [commit-reveal](https://github.co
 2. Anything to display from chain state before/after?
 
 **Custom / not listed**
-Ask the user to describe the flow in 2–3 sentences. Then map it manually to primitives in [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md).
+Ask the user to describe the flow in 2–3 sentences. Then map it manually to primitives in [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md).
 
 #### Runtime question
 
@@ -119,9 +119,9 @@ Ask it for the three multi-party archetypes above, and for any other archetype w
 One final `AskUserQuestion` round, two questions (plus the [runtime question](#runtime-question) if it moved here):
 
 1. **Network target?** (Mainnet / Sequence / Local devnet)
-2. **Headless verification?** (Yes — I want a `.env` seed phrase and a Node verification script / No — browser-only)
+2. **Headless verification?** (Yes — I have a funded test wallet and want a Node verification script / No — browser-only)
 
-Headless verification is the cue that makes [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) wire up `GatewayBuilder.buildRunner()` and run the script before reporting done — explained in [headless-verification](../xl1-testing/headless-testnet-verification.md). When the user says yes, also ask which accounts hold funds (e.g., "accounts 0 and 1") so multi-party roles can be assigned.
+Headless verification is the cue that makes [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) wire up `GatewayBuilder.buildRunner()` and run the script before reporting done — explained in [headless-verification](../xl1-testing/headless-testnet-verification.md). When the user says yes, also ask which accounts hold funds (e.g., "accounts 0 and 1") so multi-party roles can be assigned.
 
 ### Phase 4 — Synthesize the refined prompt and hand off
 
@@ -137,7 +137,7 @@ Multi-party: <N parties; accounts 0 and 1 hold funds | n/a>
 History/browse: <public read-only via in-page datalake | wallet-gated | none>
 Runtime: <classic | dapp-kit>
 Backend: <monorepo with xl1-service indexer | react only | dapp-kit headless runtime (only, and always, when Runtime is dapp-kit)>
-Headless verification: <yes — .env seed phrase + Node script | no>
+Headless verification: <yes — test wallet + Node script | no>
 Skills: <comma-separated xyo-skills plugin skill names that informed this plan or will guide scaffolding (e.g. "xl1-build, xl1-patterns, xl1-scaffold"; add xl1-dapp-kit when Runtime is dapp-kit)>
 Version: <this plugin's version, formatted "xl1-build v<version>" — read from xl1-build's frontmatter metadata.version; all xyo-skills travel together so one stamp covers every entry in `Skills` above (e.g. "xl1-build v<version>")>
 Notes: <any free-form constraint from the user that doesn't fit a slot>
@@ -145,7 +145,7 @@ Notes: <any free-form constraint from the user that doesn't fit a slot>
 
 After the user confirms (or edits) the spec, **generate the project-specific acceptance criteria** following the guidance in [xy-development/workflow.md § Writing Project-Specific Acceptance Criteria](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-development/workflow.md#writing-project-specific-acceptance-criteria) — 5–10 observable bullets, split into positive and negative assertions, drawn from the user's answers + the loaded domain skills (patterns, knowledge layers). **No new user questions** — you have all the context you need from Phases 1–3 and the skill stack already in scope.
 
-Then **write the PRD to `PRD.md` at the cwd**. The PRD is the durable, agent-readable record of the plan — it survives the chat, primes future sessions, lets [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) recover the spec if chat context is lost, and **carries Gate 3 of the completion gate** so the agent has a deterministic exit condition.
+Then **write the PRD to `PRD.md` at the cwd**. The PRD is the durable, agent-readable record of the plan — it survives the chat, primes future sessions, lets [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) recover the spec if chat context is lost, and **carries Gate 3 of the completion gate** so the agent has a deterministic exit condition.
 
 If `PRD.md` already exists at the cwd, ask the user with a single `AskUserQuestion`:
 
@@ -169,7 +169,7 @@ The PRD file shape:
 - **History/browse:** <public read-only via in-page datalake | wallet-gated | none>
 - **Runtime:** <classic | dapp-kit>
 - **Backend:** <monorepo with xl1-service indexer | react only | dapp-kit headless runtime>
-- **Headless verification:** <yes — .env seed phrase + Node script | no>
+- **Headless verification:** <yes — test wallet + Node script | no>
 
 ## Architecture review
 
@@ -212,7 +212,7 @@ xl1-build v<version>
 
 The Build target / Skills referenced / Plugin version / Notes sections are **reshapings of the synthesized prompt** — no new questions. The Acceptance criteria section is **generated by the agent** at PRD-write time, following the criteria-writing guidance referenced above. Each criterion must be observable (UI flow, command exit code, file inspection, network response) so the loop can deterministically check it.
 
-For multi-party plans, `architecture-principles` is in `Patterns:` and the agent writes the Architecture review section the same way — no new questions. It is the design's answer to [Architecture principles — Review questions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/architecture-principles.md#review-questions); the implementing agent replaces every `TBD` before walking the completion gate.
+For multi-party plans, `architecture-principles` is in `Patterns:` and the agent writes the Architecture review section the same way — no new questions. It is the design's answer to [Architecture principles — Review questions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/architecture-principles.md#review-questions); the implementing agent replaces every `TBD` before walking the completion gate.
 
 Every link written into `PRD.md` is an absolute GitHub URL: the file lives in the user's project, where this pack's relative `../` paths do not resolve.
 
@@ -220,15 +220,15 @@ After the PRD is written, hand off explicitly:
 
 > Plan saved to `PRD.md`. I'll now invoke **xl1-scaffold** to bootstrap the project from this spec.
 
-Then follow [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-scaffold/SKILL.md) as if the user had originally pasted the synthesized prompt. The scaffold's "Interpreting the prompt" section will read the network, accounts, runtime, and headless cues directly out of the synthesized prompt — that's why the prompt shape mirrors what the scaffold expects. If the scaffold runs without the synthesized prompt in context (e.g. a fresh conversation), it will read `PRD.md` instead.
+Then follow [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) as if the user had originally pasted the synthesized prompt. The scaffold's "Interpreting the prompt" section will read the network, accounts, runtime, and headless cues directly out of the synthesized prompt — that's why the prompt shape mirrors what the scaffold expects. If the scaffold runs without the synthesized prompt in context (e.g. a fresh conversation), it will read `PRD.md` instead.
 
 ## What the wizard does **not** do
 
 - It does **not** scaffold. That's the scaffold's job; this skill stops at the synthesized prompt + hand-off line.
-- It does **not** implement features. After scaffold, the work follows [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md), plus [xl1-dapp-kit](../xl1-dapp-kit/SKILL.md) when `Runtime: dapp-kit`.
+- It does **not** implement features. After scaffold, the work follows [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md), plus [xl1-dapp-kit](../xl1-dapp-kit/SKILL.md) when `Runtime: dapp-kit`.
 - It does **not** write `xl1.dapp.json` / `xl1.deploy.json` or pick dapp-kit hosts. The wizard records `Runtime: dapp-kit`; the scaffold builds the shell and [xl1-dapp-kit](../xl1-dapp-kit/SKILL.md) guides the manifests.
-- It does **not** answer concept questions ("how does a bound witness work?"). Those go to [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/SKILL.md) / [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/SKILL.md) without running the wizard at all.
-- It does **not** re-run on an existing project. If the user wants to *add* something to a scaffolded dApp, the entry point is [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/SKILL.md).
+- It does **not** answer concept questions ("how does a bound witness work?"). Those go to [xyo-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/SKILL.md) / [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/SKILL.md) without running the wizard at all.
+- It does **not** re-run on an existing project. If the user wants to *add* something to a scaffolded dApp, the entry point is [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md).
 
 ## Anti-patterns
 

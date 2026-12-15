@@ -141,7 +141,7 @@ Start the Aries fixture with a test-specific `ARIES_HOME`. The command starts a
 managed background daemon and returns after its health check passes:
 
 ```sh
-ARIES_HOME="$PWD/.tmp/aries-e2e" \
+ARIES_HOME="$(pwd)/.tmp/aries-e2e" \
   pnpm exec aries dapp up --port 8801 --backing memory
 ```
 
@@ -241,5 +241,5 @@ Require all of these before calling the fixture healthy:
 
 - [Local dev-chain verification](local-chain.md) — chain-only signer and transaction verification.
 - [Full local XL1 dApp stack](local-dapp-stack.md) — add a real reducer and coherent published state/index.
-- [XL1 datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — the protocol `/dataLake` interface, distinct from this object-store fixture.
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — canonical Node chain access.
+- [XL1 datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) — the protocol `/dataLake` interface, distinct from this object-store fixture.
+- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — canonical Node chain access.

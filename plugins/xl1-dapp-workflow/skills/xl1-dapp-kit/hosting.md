@@ -8,7 +8,7 @@ Follow the shared [deployment conventions](https://github.com/ariestools/ariesto
 
 The routine prerelease path is push → one builder → automatic deployment → URL/status. Development and protocol conformance verification remain meaningful, but are not a reason to add full qualification, manual promotion, reviewer or receipt gates to every deployment. Preserve the admitted runtime's protocol/effect/custody policies; an optional deployment CLI or conformance workflow is not an obligatory frontend release orchestrator. Adopt the naming convention when migrating an existing route; retaining a nonconforming name because migration is disruptive requires explicit user approval.
 
-Prefer stable, additive contracts and clients that tolerate temporarily unavailable capabilities so target updates need not be simultaneous. See [dApp architecture principles](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/architecture-principles.md#deployment-compatibility). Keep a convenient combined deployment together; do not split it merely to demonstrate independence.
+Prefer stable, additive contracts and clients that tolerate temporarily unavailable capabilities so target updates need not be simultaneous. See [dApp architecture principles](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/architecture-principles.md#deployment-compatibility). Keep a convenient combined deployment together; do not split it merely to demonstrate independence.
 
 ## Hosts
 

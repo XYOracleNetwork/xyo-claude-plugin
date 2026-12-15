@@ -128,7 +128,7 @@ per-bucket subdomains. A plain `xl1 start` publishes nothing there: REST
 readers see a local chain only after its blocks and state are published to
 that root.
 
-The Explorer URL and `NetworkId` for each network are also exposed on `MainNetwork` / `SequenceNetwork` / `LocalNetwork` (and via `DefaultNetworks`) from `@xyo-network/xl1-sdk`. Pair them with `ExplorerLinks` from the same barrel to build canonical Explorer URLs for addresses, blocks, transactions, and payloads — never hand-concatenate explorer paths. UI conventions for *when* to render those links live in [Browser UX — Display Conventions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md#display-conventions).
+The Explorer URL and `NetworkId` for each network are also exposed on `MainNetwork` / `SequenceNetwork` / `LocalNetwork` (and via `DefaultNetworks`) from `@xyo-network/xl1-sdk`. Pair them with `ExplorerLinks` from the same barrel to build canonical Explorer URLs for addresses, blocks, transactions, and payloads — never hand-concatenate explorer paths. UI conventions for *when* to render those links live in [Browser UX — Display Conventions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-ux.md#display-conventions).
 
 **When to use each:**
 - **Mainnet** — production deployments. Real XL1 tokens, real transactions.
@@ -265,7 +265,7 @@ const bodies = hashes.length > 0 ? await dataLake.get(hashes) : []
 // validate each body before use — see Datalakes — How to read (trust boundary)
 ```
 
-This is the canonical shape for indexer block walks — one combined datalake fetch per block instead of one per transaction. See also [Chain Data Indexing — Step 3](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-protocol.md#step-3-query-by-schema) for the full recipe (incremental walks, read models, scan strategies).
+This is the canonical shape for indexer block walks — one combined datalake fetch per block instead of one per transaction. See also [Chain Data Indexing — Step 3](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-protocol.md#step-3-query-by-schema) for the full recipe (incremental walks, read models, scan strategies).
 
 ### Transaction Queries — `connection.viewer.transaction`
 
@@ -346,7 +346,7 @@ await stream.stop()
 | Hot `on('nextBlock'…)` | Shared live timeline — late subscribers miss history; may emit `gap` when lag exceeds `maxCatchUp` |
 | Poll `finalization.headNumber()` alone | Head watermark only — still need ordered block reads to process payloads |
 
-Also available: `buildFinalizedBlockStream({ blocks, finalization }, options?)` and provider `SimpleFinalizedBlockStream`. See [Chain Data Indexing — Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md#finalized-block-stream) for indexer wiring.
+Also available: `buildFinalizedBlockStream({ blocks, finalization }, options?)` and provider `SimpleFinalizedBlockStream`. See [Chain Data Indexing — Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md#finalized-block-stream) for indexer wiring.
 
 ### Chain ID — `connection.viewer.chainId` / `.block.chainId`
 

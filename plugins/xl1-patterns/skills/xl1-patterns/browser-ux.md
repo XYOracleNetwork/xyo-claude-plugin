@@ -2,11 +2,11 @@
 
 How to build user-facing dApp UIs idiomatically — wallet connection, display conventions, capability-aware components, and the structural patterns that keep React + XL1 dApps consistent.
 
-**Scope:** browser-side UX patterns only. For browser-side gateway *construction* (the wallet extension, providers, hooks), see [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md). For the env-agnostic gateway API surface, see [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md).
+**Scope:** browser-side UX patterns only. For browser-side gateway *construction* (the wallet extension, providers, hooks), see [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md). For the env-agnostic gateway API surface, see [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md).
 
 **Builds on:**
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — `WalletGatewayProvider` / `GatewayProvider` / `InPageGatewaysProvider`, `useProvidedGateway`, and the REST-over-RPC transport rule
-- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) — capability detection, transaction submission, viewer API
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `WalletGatewayProvider` / `GatewayProvider` / `InPageGatewaysProvider`, `useProvidedGateway`, and the REST-over-RPC transport rule
+- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) — capability detection, transaction submission, viewer API
 - [In-Page Data Lakes](in-page-datalakes.md) — read-only browsing patterns
 - [Wallet](wallet.md) — the wallet's permission surface (what `ConnectAccountsStack` is requesting under the hood, and what is off-limits)
 

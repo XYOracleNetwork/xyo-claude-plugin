@@ -6,8 +6,8 @@ Read this pattern when building a game, prediction market, or any application wh
 - [Commit-Reveal Primitive](commit-reveal.md) — two-phase fairness protocol
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — schema-based querying and polling
 - [In-Page Data Lakes](in-page-datalakes.md) — read-only browsing without wallet
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — transaction submission, React integration
-- [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md) — payloads, bound witnesses, hashing
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — transaction submission, React integration
+- [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md) — payloads, bound witnesses, hashing
 
 ---
 
@@ -32,7 +32,7 @@ Each phase is represented by on-chain payloads. The chain becomes the single sou
 
 These are illustrative **new application** contracts: open objects, supported
 effective version `1.0.0` through `PayloadZodLooseOfSchema`, and root hashes for
-references/commitments. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md).
+references/commitments. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md).
 Do not change a deployed application's preimages, names, or hash algorithm without
 an explicit migration. Preserve the agreed omission/metadata representation when
 recreating a commitment; do not hash a stripped or default-injected substitute.
@@ -150,7 +150,7 @@ export const asMarketResultsViewPayload = zodAsFactory(MarketResultsViewPayloadZ
 - The settlement payload is intentionally tiny. The full evidence (verified reveals, timestamp) lives as **co-payloads** in the wrapping BoundWitness — see [Phase 4](#phase-4-settle).
 - The `MarketResultsViewPayload` is a *cache*, not the source of truth. UIs should derive winners locally for any markets where the participant set is small; the view exists only to amortize that work for very large markets.
 
-> Examples below use `asMarketPayload(... .build(), true)` etc. to narrow `PayloadBuilder.build()`'s result to the specific Zod-inferred type at runtime. See [PayloadBuilder — Narrowing the built payload](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#payloadbuilder) for the full rationale.
+> Examples below use `asMarketPayload(... .build(), true)` etc. to narrow `PayloadBuilder.build()`'s result to the specific Zod-inferred type at runtime. See [PayloadBuilder — Narrowing the built payload](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md#payloadbuilder) for the full rationale.
 
 ---
 
@@ -170,7 +170,7 @@ The settlement gate explicitly **re-runs** the reveal-gate signer and hash check
 
 ## Datalake Setup
 
-The phase functions below use a `datalakeRunner` to persist payloads independently of the wallet. Create it once and share across your application. See [Gateway — Accessing the Datalake](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#accessing-the-datalake) for full details.
+The phase functions below use a `datalakeRunner` to persist payloads independently of the wallet. Create it once and share across your application. See [Gateway — Accessing the Datalake](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#accessing-the-datalake) for full details.
 
 ```ts
 import { createRestDataLakeRunner } from '@xyo-network/xl1-sdk'
@@ -635,7 +635,7 @@ The schema namespace, validity windows, and authority list change — the commit
 
 This recipe is dApp-shaped: every transition is signed by a participant or authority directly from the browser (or a Node script), and the chain is the integration point. There is no server-side module managing state.
 
-If your application instead needs a **neutral, always-on attesting party** — for example, a multi-tenant escrow service, a payment-mediated registrar, or a flow where the protocol must hold custody of an artifact between commit and release — that is the shape XYO's [Sentinel](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/modules.md) module covers. The XYO/XNS escrow flow is the canonical example: the escrow agent named in its `network.xyo.escrow.terms` payload (`@xyo-network/payload-plugins/payment`, alongside `network.xyo.escrow.outcome`) is a Sentinel module that runs server-side, signs every state transition with its own account, and gates settlement on multi-party signature evidence. If you build one, derive the operator identity through the canonical seed-phrase pattern in [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md) and pass the account to `GatewayBuilder.account(...)` (see [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md)) so the operator address is reproducible across restarts and inspectable in MetaMask.
+If your application instead needs a **neutral, always-on attesting party** — for example, a multi-tenant escrow service, a payment-mediated registrar, or a flow where the protocol must hold custody of an artifact between commit and release — that is the shape XYO's [Sentinel](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/modules.md) module covers. The XYO/XNS escrow flow is the canonical example: the escrow agent named in its `network.xyo.escrow.terms` payload (`@xyo-network/payload-plugins/payment`, alongside `network.xyo.escrow.outcome`) is a Sentinel module that runs server-side, signs every state transition with its own account, and gates settlement on multi-party signature evidence. If you build one, derive the operator identity through the canonical seed-phrase pattern in [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) and pass the account to `GatewayBuilder.account(...)` (see [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md)) so the operator address is reproducible across restarts and inspectable in MetaMask.
 
 For a dApp, the Sentinel pattern is overkill and conflicts with "the chain is the source of truth." Reach for it only when an off-chain notary is genuinely required.
 

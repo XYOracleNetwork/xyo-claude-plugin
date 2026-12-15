@@ -2,7 +2,7 @@
 
 The XL1 browser wallet (the Chrome extension) is the dApp's bridge to a user-controlled signer. This file documents what the wallet exposes to a dApp page and — equally important — what it does not.
 
-**Scope:** the dApp-facing surface of the XL1 browser wallet. For the providers and hooks that bring the wallet into React, see [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md). For the connection UI lifecycle, see [Browser UX — Wallet Connection](browser-ux.md#wallet-connection). For backend (non-browser) wallets, see [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md).
+**Scope:** the dApp-facing surface of the XL1 browser wallet. For the providers and hooks that bring the wallet into React, see [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md). For the connection UI lifecycle, see [Browser UX — Wallet Connection](browser-ux.md#wallet-connection). For backend (non-browser) wallets, see [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md).
 
 ---
 
@@ -24,7 +24,7 @@ The wallet validates every entry in a batch before it writes anything. A request
 
 > **Never construct a permission request that includes `xyoDataLakes_get` or `xyoDataLakes_insert`.** These methods back the wallet's own datalake feature, which is not part of the supported dApp surface, and they can change shape or disappear without notice. Requesting them in a dApp produces unpredictable behavior across wallet versions and surprises users who have never configured a wallet datalake.
 
-If you find yourself wanting to request `xyoDataLakes_*`, stop. You don't need a wallet permission — you need the public datalake HTTP endpoint. The dApp talks to the datalake directly via `createRestDataLakeViewer` / `createRestDataLakeRunner` from `@xyo-network/xl1-sdk`, with no wallet involved. See [Datalakes — Two Independent Datalake Clients](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md#two-independent-datalake-clients) for the full picture and the canonical endpoints.
+If you find yourself wanting to request `xyoDataLakes_*`, stop. You don't need a wallet permission — you need the public datalake HTTP endpoint. The dApp talks to the datalake directly via `createRestDataLakeViewer` / `createRestDataLakeRunner` from `@xyo-network/xl1-sdk`, with no wallet involved. See [Datalakes — Two Independent Datalake Clients](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md#two-independent-datalake-clients) for the full picture and the canonical endpoints.
 
 The dApp and the wallet are independent datalake clients. The wallet's datalake configuration is the wallet's own concern; a dApp that wants to read or write the datalake does it over HTTP.
 
@@ -155,7 +155,7 @@ This is exactly what `useGrantedAccounts` — and through it `useConnectAccount`
 ## Cross-References
 
 - [Browser UX — Wallet Connection](browser-ux.md#wallet-connection) — the connection UI lifecycle built on these permissions
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — the providers and hooks that bring the wallet into React
-- [Shared Test Vectors — `xl1-browser`](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/vectors.md#xl1-browser-browser-wallet-interface) — deterministic wire and capability vectors (`permissions-and-datalakes.json`, `signer-and-jwt.json`, `wallet-signing.json`, `page-global.json`, `message-transport.json`) used to verify Chrome, iOS `WKWebView`, and Android `WebView` wallet compatibility
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md) — the public HTTP path that replaces the (intentionally absent) public datalake permission
-- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/identity.md) — backend (non-browser) wallet creation; the address derivation that matches what the browser wallet shows on the same seed
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — the providers and hooks that bring the wallet into React
+- [Shared Test Vectors — `xl1-browser`](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/vectors.md#xl1-browser-browser-wallet-interface) — deterministic wire and capability vectors (`permissions-and-datalakes.json`, `signer-and-jwt.json`, `wallet-signing.json`, `page-global.json`, `message-transport.json`) used to verify Chrome, iOS `WKWebView`, and Android `WebView` wallet compatibility
+- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) — the public HTTP path that replaces the (intentionally absent) public datalake permission
+- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) — backend (non-browser) wallet creation; the address derivation that matches what the browser wallet shows on the same seed

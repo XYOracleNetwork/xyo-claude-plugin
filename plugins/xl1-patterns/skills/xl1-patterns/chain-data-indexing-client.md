@@ -7,7 +7,7 @@ How a browser client reads chain data — React hooks, polling intervals, capabi
 **Builds on:**
 - [Chain Data Indexing — Protocol](chain-data-indexing-protocol.md) — schemas, scan strategies, polling concept
 - [Chain Data Indexing — Service](chain-data-indexing-service.md) — the answer for anything beyond ephemeral
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — `useProvidedGateway` for gateway access
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `useProvidedGateway` for gateway access
 - [Browser UX](browser-ux.md) — capability detection, display conventions, lifting state into context
 - [In-Page Data Lakes](in-page-datalakes.md) — read-only browsing without a wallet
 
@@ -104,7 +104,7 @@ On Mainnet and Sequence, the published payloads index answers the same question
 without reading blocks. Ask `locators(schema, range)` for widening windows that
 end at the index watermark, keep the last N locators, and fetch their bodies
 from the datalake. Walk only the few blocks past the watermark. See
-[Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema).
+[Published Indexes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/indexes.md#payloads-index--find-payloads-by-schema).
 The index is keyed by schema, not by address. For "my last N", filter the
 locators by `signers`, then confirm `from` on the transaction before showing a
 result as the user's own.
@@ -266,6 +266,6 @@ Indexed data in browser views is full of hashes and addresses (game IDs, player 
 
 - [Chain Data Indexing — Protocol](chain-data-indexing-protocol.md) — conceptual rules, scan strategies, schema design
 - [Chain Data Indexing — Service](chain-data-indexing-service.md) — when to graduate from in-browser polling to a real indexer service
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md) — `useProvidedGateway` and the React provider stack
+- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `useProvidedGateway` and the React provider stack
 - [Browser UX](browser-ux.md) — capability detection, display, lifting state
 - [In-Page Data Lakes](in-page-datalakes.md) — read-only browsing without a wallet, broader UX patterns

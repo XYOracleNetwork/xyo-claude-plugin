@@ -23,13 +23,13 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Chain state is read through `connection.viewer` sub-viewers — no raw HTTP calls to the gateway endpoint
 - [ ] `connection.viewer` is guarded before use (`?.` or null check) — it is `XyoViewer | undefined`
 - [ ] Transactions are submitted through gateway methods (`addPayloadsToChain`, `send`, `sendMany`) or the SDK's phased durable-submission functions (next item) — no manual `TransactionBoundWitness` construction
-- [ ] **Signer indexers, and any service that must survive a crash between signing and inclusion, use durable submission.** `addPayloadsToChain` is not a crash-safe boundary — nothing signed survives a crash mid-call, and a retry signs a different transaction. Drive the phases instead: `buildXl1Transaction` → `signXl1Transaction` (`createSignedXl1TransactionEvidence` rebuilds the evidence after a reload) → persist the signed evidence → `writeXl1TransactionContent` → `broadcastXl1Transaction` → `observeXl1TransactionInclusion` / `observeXl1TransactionFinality`. See [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#durable-submission)
+- [ ] **Signer indexers, and any service that must survive a crash between signing and inclusion, use durable submission.** `addPayloadsToChain` is not a crash-safe boundary — nothing signed survives a crash mid-call, and a retry signs a different transaction. Drive the phases instead: `buildXl1Transaction` → `signXl1Transaction` (`createSignedXl1TransactionEvidence` rebuilds the evidence after a reload) → persist the signed evidence → `writeXl1TransactionContent` → `broadcastXl1Transaction` → `observeXl1TransactionInclusion` / `observeXl1TransactionFinality`. See [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#durable-submission)
 - [ ] Writes are gated on a granted account (lifted from `ConnectAccountsStack`'s `onAccountsChanged`) **and** write capability (`'addPayloadsToChain' in defaultGateway`) — under `GatewayProvider` the capability check alone passes as soon as the wallet extension is installed, before the user grants this site any account
-- [ ] **No hand-rolled JSON-RPC envelopes anywhere.** `grep -rE '"jsonrpc"\s*:' src/` returns nothing. The `"jsonrpc"` field is required by JSON-RPC 2.0 and is the structural tell of a bypass — catches any direct call regardless of which method name it carries, so the check stays valid as new XL1 viewers are added. Every chain read goes through `connection.viewer.*`; every write goes through gateway methods. See [Gateway — Never Issue Raw RPC Calls](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#never-issue-raw-rpc-calls)
+- [ ] **No hand-rolled JSON-RPC envelopes anywhere.** `grep -rE '"jsonrpc"\s*:' src/` returns nothing. The `"jsonrpc"` field is required by JSON-RPC 2.0 and is the structural tell of a bypass — catches any direct call regardless of which method name it carries, so the check stays valid as new XL1 viewers are added. Every chain read goes through `connection.viewer.*`; every write goes through gateway methods. See [Gateway — Never Issue Raw RPC Calls](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#never-issue-raw-rpc-calls)
 - [ ] **No Ethereum JSON-RPC method names anywhere.** XL1 is not an EVM chain. `grep -rE "\b(eth|net|web3|personal|engine)_[a-zA-Z]+\b" src/` returns nothing — these namespaces are defined by the Ethereum spec and do not exist on the XL1 gateway. Replace any hits with XL1 viewer/runner equivalents (`eth_getBalance` → `viewer.account.balance.accountBalance(...)`, `eth_blockNumber` → `viewer.block.currentBlockNumber()`, `eth_sendTransaction` → `gateway.addPayloadsToChain(...)` / `gateway.send(...)`, etc.)
 - [ ] **No Ethereum SDKs imported for chain access.** `grep -rE "from ['\"](ethers|viem|web3|@ethersproject|@walletconnect)" src/` returns nothing — these libraries speak the Ethereum JSON-RPC protocol and will not work against XL1, regardless of configuration. Use `@xyo-network/xl1-sdk` instead. (Address compatibility via shared BIP44 derivation is the *only* thing XL1 borrows from Ethereum.)
 
-**Source:** [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md), [Gateway — Never Issue Raw RPC Calls](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#never-issue-raw-rpc-calls), [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#durable-submission), [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md), [Chain Data Indexing — Service § Signer Indexers](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md#signer-indexers)
+**Source:** [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md), [Gateway — Never Issue Raw RPC Calls](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#never-issue-raw-rpc-calls), [Gateway — Durable submission](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#durable-submission), [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md), [Chain Data Indexing — Service § Signer Indexers](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md#signer-indexers)
 
 ---
 
@@ -41,7 +41,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] The dApp does not assume the wallet's datalake covers its persistence needs — wallet and dApp are independent datalake clients
 - [ ] Off-chain payloads are read back from the dApp's datalake, never assumed hydrated by the gateway — block-walk indexers scan each `TransactionBoundWitness` for matching `payload_schemas[]`, gather the parallel `payload_hashes[]`, and fetch the bodies with `createRestDataLakeViewer(endpoint).get(hashes)` on the endpoint the submit path writes to. (No `connection.viewer` read — block reads, `transaction.byHash`, `block.payloadsByHash` — returns off-chain bodies; they return only the gateway store's on-chain payloads.)
 
-**Source:** [Gateway — Accessing the Datalake](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md#accessing-the-datalake), [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md)
+**Source:** [Gateway — Accessing the Datalake](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#accessing-the-datalake), [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md)
 
 ---
 
@@ -56,7 +56,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] The SDK's datalake components (`DataLake*` buttons and panels, `ApprovedLakeSelector`) are not rendered — they drive the wallet's internal `xyoDataLakes_*` methods
 - [ ] The connection UI is restyled, if at all, through `ConnectAccountsStack`'s slot props (`AccountComponent`, `ConnectComponent`, `LoadingComponent`, `NoWalletInstalledComponent`) — not by wrapping or forking it
 
-**Source:** [Browser UX — Wallet Connection](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md), [Wallet — Permissions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/wallet.md#permissions)
+**Source:** [Browser UX — Wallet Connection](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-ux.md), [Wallet — Permissions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/wallet.md#permissions)
 
 ---
 
@@ -70,7 +70,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Payloads read from the chain or datalake are filtered through Zod-factory guards (`isXxxPayload`) before being honored — `payload.schema === '...'` is a tag check, not a validator. `isPayloadOfSchemaType` is not a substitute
 - [ ] Schemas are created with `asSchema('com.example.app.entity', true)` — not bare string literals
 
-**Source:** [Protocol Best Practices](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md), [Development on XL1](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/development.md), [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/datalakes.md)
+**Source:** [Protocol Best Practices](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md), [Development on XL1](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/development.md), [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md)
 
 ---
 
@@ -86,7 +86,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Each payload type represents one concept — game state, move, and result are separate schemas, not one combined payload
 - [ ] Related payloads are referenced by hash (`$sources`), not embedded inside other payloads
 
-**Source:** [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/payload-schema-evolution.md), [Protocol Best Practices — Payload Design](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/best-practices.md), [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md)
+**Source:** [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md), [Protocol Best Practices — Payload Design](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md), [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md)
 
 ---
 
@@ -99,7 +99,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] The indexer fails closed when `INDEXER_FLOOR_BLOCK` is missing — no implicit floor of `0`
 - [ ] Each environment (mainnet, sequence, devnet) has its own `.env` with its own captured floor — no reuse across chains
 
-**Source:** [Chain Data Indexing — Floor Block](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-protocol.md#floor-block), [Chain Data Indexing — Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md)
+**Source:** [Chain Data Indexing — Floor Block](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-protocol.md#floor-block), [Chain Data Indexing — Service](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md)
 
 ---
 
@@ -114,7 +114,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] **Multi-user derived views (game history, leaderboards, market listings) read the companion service's index** via relative `fetch('/api/…')` — not a browser chain walk. The in-page gateway serves only bounded lookups — a transaction by hash, a block by number, the finalized head — with off-chain payloads fetched from the dApp's datalake by hash. Any browser-side block walk that remains (a `blockByNumber` / `blocksByNumber` loop in the app package) is labelled prototype-only and bounded below at `VITE_INDEXER_FLOOR_BLOCK`
 - [ ] Wallet-gated components (submit move, create game) check for a granted account and write capability before rendering action controls
 
-**Source:** [In-Page Data Lakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/in-page-datalakes.md), [Chain Data Indexing — Client](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-client.md), [Browser ↔ Service Wiring](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-service-wiring.md), [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-browser.md)
+**Source:** [In-Page Data Lakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/in-page-datalakes.md), [Chain Data Indexing — Client](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-client.md), [Browser ↔ Service Wiring](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-service-wiring.md), [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md)
 
 ---
 
@@ -128,22 +128,22 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Workspace root has a `dev` script that runs app + service concurrently (`pnpm -r --parallel run dev`)
 - [ ] If the dApp deliberately runs cross-origin (escape hatch), the choice is documented, the CORS allowlist is explicit (not `*` for credentialed routes), and the preflight path was tested
 
-**Source:** [Browser ↔ Service Wiring](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-service-wiring.md)
+**Source:** [Browser ↔ Service Wiring](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-service-wiring.md)
 
 ---
 
 ## Headless Verification
 
-- [ ] A Node verification script exercises the dApp's happy path end-to-end — `GatewayBuilder.buildRunner()` against a seed phrase from `.env`, no browser involved
+- [ ] A Node verification script exercises the dApp's happy path end-to-end — `GatewayBuilder.buildRunner()` against a funded test wallet's seed phrase, no browser involved
 - [ ] The script imports the dApp's own domain functions (e.g., `submitMove`, `revealMove`) — does not re-implement payload construction or transaction logic
 - [ ] Domain functions accept a runner/gateway as a parameter so the same code runs in both browser and Node contexts
 - [ ] The signing account is derived via `generateXyoBaseWalletFromPhrase` + `derivePath('<index>')` and passed to `.account(account)` — addresses match what MetaMask / XYO extension show on the same seed
 - [ ] Multi-party flows derive distinct signers (`derivePath('0')`, `derivePath('1')`, …) and build one runner per signer
 - [ ] The script reads back through `connection.viewer` after submission, and fetches the off-chain bodies from the dApp's datalake by the tx's `payload_hashes` — confirming the chain accepted the tx and the data shape is correct. This proves the **chain edge**; if the UI also reads from a service surface, see the next two items
 - [ ] If the dApp exposes derived state through a service (REST API, GraphQL, WebSocket — anything the UI calls that is not directly `connection.viewer`), the verification script also reads back through that service surface. **Do not synthesize derived state via direct hash lookups (datalake `get(hashes)`, `viewer.block.payloadsByHash`) in the verify script** — that proves the agent can do the indexer's job, not that the indexer is doing it. The whole point of the service round-trip is to exercise the path the UI exercises
-- [ ] Before declaring "the service is just behind, not buggy," the script asserts BOTH `viewer.finalization.headNumber() ≥ blockContaining(txHash)` AND `indexer.lastIndexedBlock ≥ blockContaining(txHash)` (read from the indexer's progress endpoint — see [Chain Data Indexing — Service § Progress Endpoint](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/chain-data-indexing-service.md#progress-endpoint)). If both watermarks are past the tx block and the service still returns empty, that is a bug. "Sequence is slow" is not a valid explanation when both watermarks have advanced
+- [ ] Before declaring "the service is just behind, not buggy," the script asserts BOTH `viewer.finalization.headNumber() ≥ blockContaining(txHash)` AND `indexer.lastIndexedBlock ≥ blockContaining(txHash)` (read from the indexer's progress endpoint — see [Chain Data Indexing — Service § Progress Endpoint](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md#progress-endpoint)). If both watermarks are past the tx block and the service still returns empty, that is a bug. "Sequence is slow" is not a valid explanation when both watermarks have advanced
 - [ ] `confirmSubmittedTransaction` calls pass explicit options for non-local networks (e.g., `{ attempts: 30, delay: 10_000 }` for Sequence) — defaults time out before finalization
-- [ ] Seed phrase loads from `.env` via `dotenv/config`; never logged, committed, or echoed to console
+- [ ] The seed phrase is input to the script (a CI secret, a secret manager, or a prompt); never hard-coded, logged, committed, or echoed to console
 - [ ] Script defaults to a non-mainnet network (e.g., `XL1_NETWORK=sequence`) — explicit override required to point at mainnet
 - [ ] **(if local vitest chain)** Use `@xyo-network/dapp-kit-vitest-config` `local-xl1` (or its public `apiLocal` installer for an existing `spec/api-local` layout) — see [dApp Kit Vitest](local-chain-dapp-kit-vitest.md)
 
@@ -153,11 +153,11 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 
 ## Architecture principles (if state matters to more than one party)
 
-- [ ] The [review questions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/architecture-principles.md#review-questions) are answered in the design or completion summary — in particular: one engine drives every interface; state recomputes from chain + datalakes alone; cold-load reads do not grow with history; every "first" / "latest" / completeness rule has a bound
+- [ ] The [review questions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/architecture-principles.md#review-questions) are answered in the design or completion summary — in particular: one engine drives every interface; state recomputes from chain + datalakes alone; cold-load reads do not grow with history; every "first" / "latest" / completeness rule has a bound
 - [ ] No payload declares its own author or time; the signer is the author and the block is the clock
 - [ ] Index output never grants authority (signing, sponsorship, settlement) without a source check
 
-**Source:** [dApp Architecture Principles](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/architecture-principles.md)
+**Source:** [dApp Architecture Principles](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/architecture-principles.md)
 
 ---
 
@@ -168,7 +168,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Clients use **application ports** / documented status — not a one-off shadow REST schema as the protocol
 - [ ] Effect journal / crash recovery expectations are met or explicitly out of scope with reason
 - [ ] If event-driven: wake ≠ durable event ≠ subscription cursor ([Events and wakes](../xl1-dapp-kit/events-and-wakes.md))
-- [ ] If receiving Event Kit wakes: the public URL uses `createActiveSourceWakeHttpHostAdapter` (grant + active D-005 subscription, pre-auth rate limiter, size caps, deadline) and only admits; reducers run in a separate worker draining `WakeQueue` ([Authenticated Wake Delivery](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/authenticated-wake-delivery.md))
+- [ ] If receiving Event Kit wakes: the public URL uses `createActiveSourceWakeHttpHostAdapter` (grant + active D-005 subscription, pre-auth rate limiter, size caps, deadline) and only admits; reducers run in a separate worker draining `WakeQueue` ([Authenticated Wake Delivery](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/authenticated-wake-delivery.md))
 - [ ] The evidence produced is stated as its runner label (`model` / `deterministic` / `node` / `browser` / `local-xl1` / `local-datalake` / `sequence` / `mainnet`) and L-level; local green (L5 or below) is not hosted (L6/L7) or production (L9) qualification ([Conformance](../xl1-dapp-kit/conformance.md))
 - [ ] Local chain automation uses [dapp-kit vitest `local-xl1`](local-chain-dapp-kit-vitest.md) when specs need a vitest-owned chain
 
@@ -182,7 +182,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Every clamped value provides a copy-to-clipboard action
 - [ ] Every surfaced chain primitive (address, block, transaction, payload, list view) links to the corresponding Explorer page, with the URL built via `ExplorerLinks` from `@xyo-network/xl1-sdk` — no hand-concatenated explorer paths
 
-**Source:** [Browser UX — Display Conventions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/browser-ux.md)
+**Source:** [Browser UX — Display Conventions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-ux.md)
 
 ---
 
@@ -199,7 +199,7 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] The commitment preimage binds the committer (the commit transaction's `from`) and the session topic; verification requires reveal-transaction `from` === commit-transaction `from` and recomputes with that address — no `from`/`committer` field in commit or reveal payloads, and indexers key commits/reveals by `(topic, signer)`, not by payload hash alone
 - [ ] Commits `$sources` to the market/session terms; reveals `$sources` to their commit — building a traversable audit DAG
 
-**Source:** [Commit-Reveal Primitive](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/commit-reveal.md)
+**Source:** [Commit-Reveal Primitive](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/commit-reveal.md)
 
 ---
 
@@ -212,19 +212,19 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Settlement gate re-runs the entry gate before signing — never trusts caller-supplied verified state
 - [ ] Settlement gate re-verifies every reveal against its committed exact preimage (`PayloadBuilder.hash` for new application contracts) before bundling it into the settlement BW — against its signer's own commit (reveal-tx `from` === commit-tx `from`)
 
-**Source:** [Commit-Reveal Prediction Markets — Validation Gates](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/commit-reveal-prediction-markets.md#validation-gates), [Atomic Exchange — Validation Gates](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/atomic-exchange.md#validation-gates)
+**Source:** [Commit-Reveal Prediction Markets — Validation Gates](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/commit-reveal-prediction-markets.md#validation-gates), [Atomic Exchange — Validation Gates](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/atomic-exchange.md#validation-gates)
 
 ---
 
 ## Multi-Party Co-Signing (if applicable)
 
-- [ ] Joint commitments use a single multi-signer BoundWitness (`.signers([a, b, ...])` when every key is in one process; `.participant(s)` + `cosignBoundWitness` when parties sign in separate processes — see [sequential cosigning](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning)) — not parallel single-signer BWs that a verifier would have to correlate
+- [ ] Joint commitments use a single multi-signer BoundWitness (`.signers([a, b, ...])` when every key is in one process; `.participant(s)` + `cosignBoundWitness` when parties sign in separate processes — see [sequential cosigning](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md#parties-in-separate-processes-sequential-cosigning)) — not parallel single-signer BWs that a verifier would have to correlate
 - [ ] Every multi-signer BW is signature-checked with `BoundWitnessValidator` (`(await new BoundWitnessValidator(bw).validate()).length === 0`) before any membership check — `addressesContainsAll` / `addressesContainsAny` test membership in `addresses` only, not signatures
 - [ ] "All parties must agree" checks use `addressesContainsAll(bw, parties)` from `@xyo-network/sdk`, on a validated BW
 - [ ] "Any authorized authority may sign" checks use `addressesContainsAny(bw, authorities)` on a validated BW, with a non-empty `authorities` list (an empty list returns `true`)
 - [ ] Multi-sig parties (a party with several addresses) require *all* of that party's addresses to co-sign their secret reveal — not any one of them
 
-**Source:** [Protocol Primitives — Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses), [Atomic Exchange](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/atomic-exchange.md)
+**Source:** [Protocol Primitives — Multi-Signer BoundWitnesses](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md#multi-signer-co-witnessed-boundwitnesses), [Atomic Exchange](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/atomic-exchange.md)
 
 ---
 
@@ -234,4 +234,4 @@ Gate 1 always applies. Walk this checklist (Gate 2) when the project is a dApp. 
 - [ ] Vocabulary schemas live under a namespace you control (`com.<org>.*`), not `network.xyo.*`
 - [ ] Statement Graph version matches its composers' peer ranges (`~0.5.x` while Event Kit 2.2 / Service Kit 0.2 peer `^0.5`); pre-fold-4 checkpoints are deleted or rescanned
 
-**Source:** [Statement Graph](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-patterns/statement-graph.md)
+**Source:** [Statement Graph](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/statement-graph.md)

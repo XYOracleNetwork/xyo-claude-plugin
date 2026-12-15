@@ -54,7 +54,7 @@ reads, generates, stores, or prints either one.
   user has unlocked the wallet.
 - **[Headless testnet verification](headless-testnet-verification.md)** — you need
   to verify a dApp's chain interactions **in-process** from a Node script using a
-  seed phrase in `.env` and `GatewayBuilder.buildRunner()`. Lighter weight, no CLI.
+  funded test wallet's seed phrase and `GatewayBuilder.buildRunner()`. Lighter weight, no CLI.
 
 They compose: use this approach to fund/operate a Sequence actor, and headless
 testnet verification to assert program behavior.
@@ -269,5 +269,5 @@ nothing — recreate it and re-fund.
 
 - [Headless testnet verification](headless-testnet-verification.md) — in-process, seed-phrase dApp verification (the lighter alternative).
 - [xl1-testing](SKILL.md) — the testing barrel this approach belongs to.
-- [xl1-knowledge / Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway-node.md) — programmatic gateway construction. Note the SDK's `DefaultNetworks` id for the same testnet is `sequence` (the standalone CLI names it `xl1-sequence`); the RPC URL is identical.
-- [xl1-knowledge / Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.48/skills/xl1-knowledge/gateway.md) — networks table, transaction methods, units (AttoXL1).
+- [xl1-knowledge / Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — programmatic gateway construction. Note the SDK's `DefaultNetworks` id for the same testnet is `sequence` (the standalone CLI names it `xl1-sequence`); the RPC URL is identical.
+- [xl1-knowledge / Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) — networks table, transaction methods, units (AttoXL1).
