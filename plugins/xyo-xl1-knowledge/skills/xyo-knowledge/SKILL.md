@@ -2,14 +2,14 @@
 name: xyo-knowledge
 description: XYO Protocol 2.0 domain knowledge. Covers payloads, bound witnesses, schemas, the module system (archivist, diviner, witness, sentinel, node), accounts, wallets, shared cross-SDK protocol test vectors (vectors.protocol.xyo.network), and protocol best practices. Use before reviewing or approving XYO payload schema names and namespaces, when verifying cross-SDK protocol conformance against shared test vectors, as well as when building on XYO or working with @xyo-network packages. Also routes general XYO repository Git workflows and definition-of-done questions, and xy CLI/toolchain questions such as xy deplint role rules, to the companion ariestools-skills pack.
 metadata:
-  version: 1.1.49 # x-release-please-version
+  version: 1.1.50 # x-release-please-version
   layer: 3
 ---
 
 # XYO Protocol Knowledge
 
-> **Part of the XYO plugin set.** Links to `github.com/XYOracleNetwork/xyo-skills/blob/…/skills/<skill>/…` point at skills shipped in other plugins of this set (`xl1-dapp-workflow`, `xl1-patterns`).
-> When that skill is installed, read its local copy of the file; fetch the URL only when it is not.
+> **Other skills.** A reference such as `<skill>/<file>.md#<heading>` names a file in another installed skill. This skill refers to `xy-development`, `xy-toolchain` (plugin `ariestools-skills`); `xl1-build` (plugin `xl1-dapp-workflow`); `xl1-patterns`.
+> If one of them is not installed, say so, name the plugin that ships it, and continue with what is here.
 
 This skill covers the XYO Protocol 2.0 — the data model, module system, identity primitives, and conventions for building on XYO. The primary SDK is the `@xyo-network/sdk` root barrel: the module system (archivists, diviners, witnesses, sentinels, nodes) layered over `@xyo-network/sdk-protocol` (payloads, bound witnesses, accounts), which the barrel re-exports. Concrete backends (e.g. `@xyo-network/archivist-indexeddb`, `@xyo-network/archivist-mongodb`) and specialized diviners/witnesses remain individual `@xyo-network/*` packages.
 
@@ -19,10 +19,10 @@ When you need to look up exact type definitions or API details beyond what this 
 
 ## Companion development and toolchain skills
 
-General repository development standards and the `xy` CLI are owned by [ariestools/ariestools-skills](https://github.com/ariestools/ariestools-skills), not this pack:
+General repository development standards and the `xy` CLI are owned by ariestools/ariestools-skills, not this pack:
 
-- XYO repository Git branching, feature completion, and general definition of done → [xy-development](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-development/SKILL.md).
-- `xy` CLI commands, including `xy deplint` and its role configuration → [xy-toolchain](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/SKILL.md).
+- XYO repository Git branching, feature completion, and general definition of done → `xy-development`.
+- `xy` CLI commands, including `xy deplint` and its role configuration → `xy-toolchain`.
 
 Load the canonical installed skill when available and follow the target repository's own instructions. If the companion skill cannot be read, say the requested development/toolchain documentation is not included here and explicitly name or link **ariestools/ariestools-skills**. Asking the user for documentation alone does not complete that handoff. Do not invent an XYO-wide branching policy, definition-of-done checklist, or `xy` configuration from general knowledge. For XL1 dApp verification specifically, retain the separate xl1-testing completion gate.
 
@@ -34,8 +34,8 @@ Before accepting or rejecting a proposed payload schema name or namespace, **rea
 
 This is **Layer 3** of the XYO skill stack: `xy-development` (1) → `xy-toolchain` (2) → `xyo-knowledge` (3) → `xl1-knowledge` (4) → `xl1-patterns` (5) → `xl1-dapp-kit` (6) → `xl1-testing` (7) → `xl1-scaffold` (8) → `xl1-build` (9).
 
-- **Builds on:** `xy-toolchain` and `xy-development` from [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2) — build/lint/test tooling; coding principles, Git, testing, workflow
-- **Hands off to:** [xl1-knowledge](../xl1-knowledge/SKILL.md) (4) — when the work runs on the XL1 chain (blocks, transactions, gateway, datalakes); [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md) (5) — when building application features on XL1; [xl1-build](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-build/SKILL.md) (9) — when the user wants to build something on XL1 but has not specified what
+- **Builds on:** `xy-toolchain` and `xy-development` from ariestools-skills (1–2) — build/lint/test tooling; coding principles, Git, testing, workflow
+- **Hands off to:** [xl1-knowledge](../xl1-knowledge/SKILL.md) (4) — when the work runs on the XL1 chain (blocks, transactions, gateway, datalakes); `xl1-patterns` (5) — when building application features on XL1; `xl1-build` (9) — when the user wants to build something on XL1 but has not specified what
 
 ## Table of Contents
 

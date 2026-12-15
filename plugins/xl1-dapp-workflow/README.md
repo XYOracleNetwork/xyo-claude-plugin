@@ -9,7 +9,7 @@ The XL1 dApp workflow: a planning wizard that turns a vague request into a spec,
 - `xl1-testing`
 - `xyo-sub-protocol`
 
-Its skills link to skills in `xyo-xl1-knowledge` and `xl1-patterns`, so installing this plugin from this marketplace installs those plugins too. Its links into those plugins point at the source repo on GitHub, so they still work when this plugin is installed on its own.
+Its skills refer to skills in `xyo-xl1-knowledge` and `xl1-patterns`, so installing this plugin from this marketplace installs those plugins too. Installed on its own it still works, and its skills say which plugin ships a skill that is missing.
 
 ## Install
 

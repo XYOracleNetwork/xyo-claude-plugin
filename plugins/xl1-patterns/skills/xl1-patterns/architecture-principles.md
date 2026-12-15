@@ -3,11 +3,11 @@
 **Read when designing, reviewing or migrating any XL1 dApp whose state matters to more than one party**: games, markets, auctions, registries, leaderboards. This page says what the architecture must guarantee, whether or not the dApp adopts `@xyo-network/dapp-kit*`. The mechanics live elsewhere:
 
 - The rest of this skill, [xl1-patterns](SKILL.md): anchoring paths, [indexing](chain-data-indexing-protocol.md) and [commit-reveal](commit-reveal.md).
-- [xl1-knowledge](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/SKILL.md): the chain, gateways and datalakes.
-- [Payload schema evolution](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md): schema names, `$version` and root hashes.
-- If adopting dapp-kit (Layer 6): [xl1-dapp-kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/SKILL.md) for the headless runtime, [application ports](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/application-ports.md), [effect journals](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/effects-and-recovery.md) and [hosting](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/hosting.md).
+- `xl1-knowledge`: the chain, gateways and datalakes.
+- Payload schema evolution (`xyo-knowledge/payload-schema-evolution.md`): schema names, `$version` and root hashes.
+- If adopting dapp-kit (Layer 6): `xl1-dapp-kit` for the headless runtime, application ports (`xl1-dapp-kit/application-ports.md`), effect journals (`xl1-dapp-kit/effects-and-recovery.md`) and hosting (`xl1-dapp-kit/hosting.md`).
 
-The [dApp Definition of Done](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-testing/dapp-checklist.md#architecture-principles-if-state-matters-to-more-than-one-party) in xl1-testing (Layer 7) checks these principles before dApp work is reported complete.
+The dApp Definition of Done (`xl1-testing/dapp-checklist.md#architecture-principles-if-state-matters-to-more-than-one-party`) in xl1-testing (Layer 7) checks these principles before dApp work is reported complete.
 
 **Maturity.** Principles 1–7 are normative. The elaboration, tables and examples were distilled from an early multi-party XL1 dApp and are still under review; the [open questions](#open-questions) are unsettled. Where a mechanism below depends on XL1 behavior that is not yet confirmed, the text says so.
 
@@ -15,7 +15,7 @@ The [dApp Definition of Done](https://github.com/XYOracleNetwork/xyo-skills/blob
 
 Frontend, backend and worker updates should tolerate the peer versions that remain active during rollout and rollback. Old browser tabs, queued work and cached clients survive a coordinated release. Prefer additive API/data changes, optional fields, sensible unavailable states and safe retries at the actual effect boundary. A website's build SHA need not equal every worker's SHA when their protocol contracts remain compatible.
 
-Use explicit capability or protocol-version negotiation only for an actual incompatibility. A combined deployment can stay combined; compatibility does not require additional services. Coordinate a destructive migration, incompatible signed-protocol transition or exclusive-resource change at its affected boundary, rather than making every website deployment wait for a fleet rollout. Preserve accepted schema, hashing, finality, custody and signing rules; frontend fallback must never reinterpret incompatible protocol evidence as valid. Shared naming and delivery behavior live in [deployment conventions](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-development/deployment.md).
+Use explicit capability or protocol-version negotiation only for an actual incompatibility. A combined deployment can stay combined; compatibility does not require additional services. Coordinate a destructive migration, incompatible signed-protocol transition or exclusive-resource change at its affected boundary, rather than making every website deployment wait for a fleet rollout. Preserve accepted schema, hashing, finality, custody and signing rules; frontend fallback must never reinterpret incompatible protocol evidence as valid. Shared naming and delivery behavior live in deployment conventions (`xy-development/deployment.md`).
 
 ## The model
 
@@ -63,7 +63,7 @@ flowchart TB
 | Term | Meaning on this page |
 | --- | --- |
 | Protocol | The written contract for the dApp's state data: schemas, authority, timing, ordering, derivation, failure handling and versioning. |
-| Engine | The UI-agnostic implementation of the protocol: validation, state derivation and action construction, behind injected I/O ports. If adopting dapp-kit (Layer 6), its runtime form is the Dapp Engine (`launchDappEngine`) and the systems it owns (see [Vocabulary](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/vocabulary.md)). |
+| Engine | The UI-agnostic implementation of the protocol: validation, state derivation and action construction, behind injected I/O ports. If adopting dapp-kit (Layer 6), its runtime form is the Dapp Engine (`launchDappEngine`) and the systems it owns (see Vocabulary (`xl1-dapp-kit/vocabulary.md`)). |
 | Evidence | Anchored payloads plus their bodies. The only input to state. |
 | Anchor | The finalized XL1 transaction that commits a payload hash, and the position `(block, transaction ordinal, payload ordinal)` it gives that payload. |
 | Datalake | A content-addressed body store: each key is the hash of its value. |
@@ -75,12 +75,11 @@ flowchart TB
 
 When designing worker roles, work discovery, concurrent attempts, recovery or
 coordination, consult the cross-cutting
-[ariestools-architecture](https://github.com/ariestools/ariestools-skills/blob/main/skills/ariestools-architecture/SKILL.md)
-skill. That link identifies its canonical source in the separate Aries Tools
-pack. Verify that the adopted pack revision contains the skill before claiming
-it was loaded. If it does not, read an accessible source revision containing
-it and report that revision; if no such source is accessible, record the
-limitation and apply the criteria here.
+`ariestools-architecture`
+skill when it is installed. It ships in the separate Aries Tools pack, and
+older versions of that pack do not have it, so check that it is there before
+claiming it was loaded. If it is not installed, record that limitation and
+apply the criteria here.
 
 Prefer eligible, autonomous, replaceable participants that discover unfinished
 work from durable evidence and reconcile outcomes under the written protocol.
@@ -118,7 +117,7 @@ indexer and the verifier cannot disagree. The whole dApp can be exercised
 without a browser, and bots that play through the same path as people keep
 that path under constant test. Interfaces can be added or replaced without
 touching the protocol. If adopting dapp-kit (Layer 6):
-[xl1-dapp-kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/SKILL.md) is the supported way to build the
+`xl1-dapp-kit` is the supported way to build the
 engine as a headless runtime on XL1.
 
 **Practices.**

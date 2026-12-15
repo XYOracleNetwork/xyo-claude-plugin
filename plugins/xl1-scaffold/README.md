@@ -6,7 +6,7 @@ Scaffolds a new XL1 app: a React dApp, an xl1-service backend, a plain Node serv
 
 - `xl1-scaffold`
 
-Its skills link to skills in `xl1-dapp-workflow`, so installing this plugin from this marketplace installs that plugin too. Its links into that plugin point at the source repo on GitHub, so they still work when this plugin is installed on its own.
+Its skills refer to skills in `xl1-dapp-workflow`, so installing this plugin from this marketplace installs that plugin too. Installed on its own it still works, and its skills say which plugin ships a skill that is missing.
 
 ## Install
 

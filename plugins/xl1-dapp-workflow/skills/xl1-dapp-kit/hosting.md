@@ -4,11 +4,11 @@ Read when placing a dApp on Node, browser, Vercel, Cloudflare, or mixed targets.
 
 ## Delivery convention
 
-Follow the shared [deployment conventions](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-development/deployment.md): `<environment>[-<component>]-<target>[-<build-mode>]`. `beta-vercel` / `prod-vercel` select Vercel source builds; `beta-vercel-prebuilt` / `prod-vercel-prebuilt` select CI-built Vercel Build Output uploads. Reserve `-vercel-image` for an implemented CI-built OCI-image route. A Dockerfile built by Vercel still uses `-vercel`. Use `-fly` / `-render` for those targets; preserve existing `-homelab` fleet behavior during a Vercel simplification.
+Follow the shared deployment conventions (`xy-development/deployment.md`): `<environment>[-<component>]-<target>[-<build-mode>]`. `beta-vercel` / `prod-vercel` select Vercel source builds; `beta-vercel-prebuilt` / `prod-vercel-prebuilt` select CI-built Vercel Build Output uploads. Reserve `-vercel-image` for an implemented CI-built OCI-image route. A Dockerfile built by Vercel still uses `-vercel`. Use `-fly` / `-render` for those targets; preserve existing `-homelab` fleet behavior during a Vercel simplification.
 
 The routine prerelease path is push → one builder → automatic deployment → URL/status. Development and protocol conformance verification remain meaningful, but are not a reason to add full qualification, manual promotion, reviewer or receipt gates to every deployment. Preserve the admitted runtime's protocol/effect/custody policies; an optional deployment CLI or conformance workflow is not an obligatory frontend release orchestrator. Adopt the naming convention when migrating an existing route; retaining a nonconforming name because migration is disruptive requires explicit user approval.
 
-Prefer stable, additive contracts and clients that tolerate temporarily unavailable capabilities so target updates need not be simultaneous. See [dApp architecture principles](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/architecture-principles.md#deployment-compatibility). Keep a convenient combined deployment together; do not split it merely to demonstrate independence.
+Prefer stable, additive contracts and clients that tolerate temporarily unavailable capabilities so target updates need not be simultaneous. See dApp architecture principles (`xl1-patterns/architecture-principles.md#deployment-compatibility`). Keep a convenient combined deployment together; do not split it merely to demonstrate independence.
 
 ## Hosts
 

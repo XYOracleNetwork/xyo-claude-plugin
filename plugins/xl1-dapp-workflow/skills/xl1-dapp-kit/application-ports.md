@@ -22,7 +22,7 @@ UI never receives signing keys, provider locators, or actor handles merely becau
 
 ## Relation to `xl1-patterns` browser ↔ service wiring
 
-[Browser ↔ Service Wiring](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-service-wiring.md) remains the default for **classic** React+HTTP monorepos (`:3000` / `:3001`, `/api/*` proxy). dapp-kit ports are the **protocol** boundary for headless runtimes; HTTP may still front them, but the contract is port frames + status projection — not a second bespoke REST schema per feature.
+Browser ↔ Service Wiring (`xl1-patterns/browser-service-wiring.md`) remains the default for **classic** React+HTTP monorepos (`:3000` / `:3001`, `/api/*` proxy). dapp-kit ports are the **protocol** boundary for headless runtimes; HTTP may still front them, but the contract is port frames + status projection — not a second bespoke REST schema per feature.
 
 ## Anti-patterns
 

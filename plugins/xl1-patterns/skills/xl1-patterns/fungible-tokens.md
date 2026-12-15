@@ -6,12 +6,12 @@ This pattern is a direct application layer on top of the [Inscription Substrate]
 
 **Builds on:**
 - [Inscription Substrate](inscription-substrate.md) — artifacts, events, content-addressed IDs, finalization-only replay
-- [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md) — the rule that the actor is always the BoundWitness signer
+- Declarative Payloads, Structural Authorship (`xyo-knowledge/best-practices.md`) — the rule that the actor is always the BoundWitness signer
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — payload submission, schema-filtered queries
 
 ---
 
-XRC-20 builds on ordinal IDs and burn derivation, which retain their prescribed **data-hash** contract. Preserve those algorithms and shipped schema names. New unrelated application references default to root hashes. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md).
+XRC-20 builds on ordinal IDs and burn derivation, which retain their prescribed **data-hash** contract. Preserve those algorithms and shipped schema names. New unrelated application references default to root hashes. See Payload Schema Evolution and Identity (`xyo-knowledge/payload-schema-evolution.md`).
 
 ## The Problem
 
@@ -63,7 +63,7 @@ Both passes read the same canonical block stream; they produce independent read 
 
 ## Step 1: Use the Three XRC-20 Types
 
-Three narrow schemas under `network.xyo.ordinal.token.*` ship from the SDK. Narrow schemas keep types sharp, datalake filtering surgical, and the indexer's discriminated union exhaustive. Import them — these schema names are reserved to the XYO Foundation; any *new* application schemas you author belong under `com.<your-org>.<app>.*` (see [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md#schema-naming)).
+Three narrow schemas under `network.xyo.ordinal.token.*` ship from the SDK. Narrow schemas keep types sharp, datalake filtering surgical, and the indexer's discriminated union exhaustive. Import them — these schema names are reserved to the XYO Foundation; any *new* application schemas you author belong under `com.<your-org>.<app>.*` (see Schema Naming (`xyo-knowledge/best-practices.md#schema-naming`)).
 
 ```ts
 import {
@@ -100,7 +100,7 @@ Fields:
 - `to` (`XyoAddress`) — recipient address (declarative content)
 - `amt` (`TokenAmount`) — amount transferred
 
-None of these payloads carry a `from`. The actor is always the BoundWitness signer, derived structurally — see [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md).
+None of these payloads carry a `from`. The actor is always the BoundWitness signer, derived structurally — see Declarative Payloads, Structural Authorship (`xyo-knowledge/best-practices.md`).
 
 `amt`, `max`, and `lim` are decimal strings rather than numbers to preserve big-integer precision across JSON serialization. The indexer parses them with `BigInt`.
 
@@ -378,7 +378,7 @@ The "drop" pattern is intentional and matches BRC-20: the chain accepted these p
 | Want to support large numeric ranges? | Decimal strings + `BigInt` covers up to arbitrary precision; no extra work needed |
 | Need a separate "token holders" index? | Derive from `state.balances` lazily; don't maintain a denormalized index unless query latency demands it |
 | Want a public mint function (no per-address rate limit)? | XRC-20 has no rate limit — `lim` caps per-mint, not per-address. Add an application-layer rule if needed |
-| Need to expose the indexer over RPC? | Wrap as an XYO diviner module ([Module System](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/modules.md)); query payloads return `TickerRecord` or balance lookups |
+| Need to expose the indexer over RPC? | Wrap as an XYO diviner module (Module System (`xyo-knowledge/modules.md`)); query payloads return `TickerRecord` or balance lookups |
 | Multiple competing indexers? | Encouraged. Determinism guarantees they converge given the same finalized stream — disagreement is a bug in one of them, not a protocol question |
 | Want per-block snapshots / historical balance queries? | Persist `(blockHeight, address, tick) -> balance` deltas during replay. Out of scope for v1; layered on later |
 | dApp wants to show "user X's XRC-20 activity" without running a global indexer? | Use the dual-sentinel pattern — `accountBalanceHistory(userAddress)` filtered for transactions hitting `XRC20_SENTINEL` returns every XRC-20 op the user submitted ([Scan Strategies §4](chain-data-indexing-protocol.md#strategy-4-sentinel-transfer-typically-backward)) |

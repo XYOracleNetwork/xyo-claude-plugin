@@ -400,6 +400,6 @@ The vitest preset's catalog has six installers, all opt-in. Three boot infrastru
 - [Local chain + Aries data-lake fixture](local-chain-datalake.md) — classic lower-level infrastructure composition.
 - [Local dev-chain verification](local-chain.md) — transaction/signing verification without the dApp backend.
 - [XL1 dApp Kit](../xl1-dapp-kit/SKILL.md) — vocabulary, ports, hosting, conformance.
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — canonical source construction.
-- [Chain data indexing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-protocol.md) — finalized replay and index semantics.
+- Node Gateway (`xl1-knowledge/gateway-node.md`) — canonical source construction.
+- Chain data indexing (`xl1-patterns/chain-data-indexing-protocol.md`) — finalized replay and index semantics.
 - [dApp Definition of Done](dapp-checklist.md) — the broader completion gate.

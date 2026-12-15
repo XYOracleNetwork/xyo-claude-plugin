@@ -3,10 +3,10 @@
 Read this pattern when building any feature where multiple parties make simultaneous, independent decisions and seeing another party's choice first would be unfair. Classic examples: Rock Paper Scissors, sealed-bid auctions, simultaneous voting, prediction markets.
 
 **Builds on:**
-- [Protocol Primitives](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md) — payloads, PayloadBuilder, BoundWitnessBuilder, hashing
-- [Identity & Signing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/identity.md) — Account for signing commits and reveals
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `addPayloadsToChain` for on-chain recording via the wallet
-- [Development on XL1](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/development.md) — Zod-first type pattern
+- Protocol Primitives (`xyo-knowledge/primitives.md`) — payloads, PayloadBuilder, BoundWitnessBuilder, hashing
+- Identity & Signing (`xyo-knowledge/identity.md`) — Account for signing commits and reveals
+- Browser Gateway (`xl1-knowledge/gateway-browser.md`) — `addPayloadsToChain` for on-chain recording via the wallet
+- Development on XL1 (`xl1-knowledge/development.md`) — Zod-first type pattern
 
 ---
 
@@ -27,7 +27,7 @@ Neither party can change their choice after committing (the hash locks it in), a
 
 These are illustrative **new application** contracts: open objects, supported
 effective version `1.0.0` through `PayloadZodLooseOfSchema`, and root hashes for
-references/commitments. See [Payload Schema Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md).
+references/commitments. See Payload Schema Evolution and Identity (`xyo-knowledge/payload-schema-evolution.md`).
 Do not change a deployed application's preimages, names, or hash algorithm without
 an explicit migration. Preserve the agreed omission/metadata representation when
 recreating a commitment; do not hash a stripped or default-injected substitute.
@@ -74,9 +74,9 @@ export const asRevealPayload = zodAsFactory(RevealPayloadZod, 'asRevealPayload')
 export const toRevealPayload = zodToFactory(RevealPayloadZod, 'toRevealPayload')
 ```
 
-**Naming note:** The protocol does not ship canonical `commit` / `reveal` schemas — each application names its own under its reverse-DNS namespace (e.g. `com.acme.auction.commit`, `com.partner.market.reveal`). This document uses `com.example.rps.*` as a placeholder; replace the namespace when adapting the pattern. See [Schema Naming](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md#schema-naming) for the namespace tiers — application schemas MUST NOT be published under `network.xyo.*`.
+**Naming note:** The protocol does not ship canonical `commit` / `reveal` schemas — each application names its own under its reverse-DNS namespace (e.g. `com.acme.auction.commit`, `com.partner.market.reveal`). This document uses `com.example.rps.*` as a placeholder; replace the namespace when adapting the pattern. See Schema Naming (`xyo-knowledge/best-practices.md#schema-naming`) for the namespace tiers — application schemas MUST NOT be published under `network.xyo.*`.
 
-> The `asCommitPayload(... .build(), true)` pattern used throughout this file narrows `PayloadBuilder.build()`'s result to the specific Zod-inferred type at runtime. See [PayloadBuilder — Narrowing the built payload](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/primitives.md#payloadbuilder) for the full rationale.
+> The `asCommitPayload(... .build(), true)` pattern used throughout this file narrows `PayloadBuilder.build()`'s result to the specific Zod-inferred type at runtime. See PayloadBuilder — Narrowing the built payload (`xyo-knowledge/primitives.md#payloadbuilder`) for the full rationale.
 
 ---
 
@@ -136,7 +136,7 @@ function generateSalt(): string {
 
 ### Datalake Setup
 
-The functions below use a `datalakeRunner` to persist payloads independently of the wallet, and a `datalakeViewer` on the same endpoint to read them back by hash — commits and reveals are off-chain, so no gateway read returns them. Create both once and share across your application. See [Gateway — Accessing the Datalake](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#accessing-the-datalake) for full details.
+The functions below use a `datalakeRunner` to persist payloads independently of the wallet, and a `datalakeViewer` on the same endpoint to read them back by hash — commits and reveals are off-chain, so no gateway read returns them. Create both once and share across your application. See Gateway — Accessing the Datalake (`xl1-knowledge/gateway.md#accessing-the-datalake`) for full details.
 
 ```ts
 import {
@@ -183,7 +183,7 @@ async function submitCommit(
 }
 ```
 
-**Security invariant:** The `salt` and `choice` must never be submitted on-chain during the commit phase. Persist them locally using a `StorageArchivist` with `type: 'local'` and a namespace scoped to the application and the session's `(topic, committer)` (e.g., `my-dapp-secrets:${topic}:${committer}`). This gives you archivist-interface access (`insert`, `get`, `next`) with built-in namespace isolation and cross-tab sync. If the user closes the browser, the salt survives in localStorage and can be retrieved for the reveal phase. See [Module System — Browser Archivist Selection](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/modules.md) for setup.
+**Security invariant:** The `salt` and `choice` must never be submitted on-chain during the commit phase. Persist them locally using a `StorageArchivist` with `type: 'local'` and a namespace scoped to the application and the session's `(topic, committer)` (e.g., `my-dapp-secrets:${topic}:${committer}`). This gives you archivist-interface access (`insert`, `get`, `next`) with built-in namespace isolation and cross-tab sync. If the user closes the browser, the salt survives in localStorage and can be retrieved for the reveal phase. See Module System — Browser Archivist Selection (`xyo-knowledge/modules.md`) for setup.
 
 ```ts
 import { StorageArchivist, StorageArchivistConfigSchema } from '@xyo-network/archivist-storage'
@@ -369,7 +369,7 @@ Two rules close that gap, both shown above:
 1. **The preimage binds the committer and topic.** `createCommitment` hashes the signer's address and the session `topic` with the choice and salt, so a copied commitment recomputes to a different hash under the copier's address, and in any other session.
 2. **Only the committer can reveal.** `verifyReveal` requires reveal-transaction signer === commit-transaction signer, and recomputes the commitment with that address.
 
-The address is structural: read it from the transaction's `from`, never from a payload field — see [Declarative Payloads, Structural Authorship](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/best-practices.md#declarative-payloads-structural-authorship). With transaction hashes in hand, `transaction.byHash` returns each signed transaction — its `from` and its `payload_hashes[]`. Commits and reveals are submitted off-chain, so their bodies are not in `tx[1]`: fetch each body from the datalake by a hash *that same transaction* lists, and keep it only if it hashes back to that hash. Each payload stays paired with the signer of the transaction that actually carried it:
+The address is structural: read it from the transaction's `from`, never from a payload field — see Declarative Payloads, Structural Authorship (`xyo-knowledge/best-practices.md#declarative-payloads-structural-authorship`). With transaction hashes in hand, `transaction.byHash` returns each signed transaction — its `from` and its `payload_hashes[]`. Commits and reveals are submitted off-chain, so their bodies are not in `tx[1]`: fetch each body from the datalake by a hash *that same transaction* lists, and keep it only if it hashes back to that hash. Each payload stays paired with the signer of the transaction that actually carried it:
 
 ```ts
 import type { Payload, Schema, XyoAddress } from '@xyo-network/sdk'

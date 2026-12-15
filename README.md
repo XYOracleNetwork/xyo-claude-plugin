@@ -6,7 +6,7 @@ This repository is **auto-generated** from the source repo on each release. Do n
 
 ## Plugins
 
-`xyo-skills` installs the whole set. Each plugin below can also be installed on its own; installing one also installs the plugins its skills link to.
+`xyo-skills` installs the whole set. Each plugin below can also be installed on its own; installing one also installs the plugins its skills refer to.
 
 | Plugin | Skills | Covers |
 |---|---|---|

@@ -46,9 +46,11 @@ before shipping.
 
 ## Setup
 
-```sh
-npm install -g @xyo-network/xl1-cli   # or: npm i @xyo-network/xl1-cli in a project
-```
+`xl1` is the command of the `@xyo-network/xl1-cli` npm package. Check that it is
+there with `xl1 --version`, or `pnpm exec xl1 --version` in a project that
+depends on the package (then prefix the commands below with `pnpm exec`). If
+neither works, ask the user to install it, globally or as a dev dependency of
+the project. Do not install it globally for them.
 
 Start the chain (foreground; it stays running and logs block production):
 
@@ -255,7 +257,7 @@ Plain `xl1 start` serves `/rpc`, not a published-chain layout. Browser code that
 reads through `InPageGatewaysProvider transport="rest"` — the XL1 Chrome wallet
 UI among it — reads the Local network from `<localEndpoint>/blocks`, `/state`,
 and `/indexes`, with `localEndpoint` defaulting to `https://chain.aries.test:8791`
-(see [Browser Gateway — REST over RPC](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md#rest-over-rpc)).
+(see Browser Gateway — REST over RPC (`xl1-knowledge/gateway-browser.md#rest-over-rpc`)).
 Against a bare `xl1 start` those reads have nothing to fetch.
 
 A working local recipe for `@xyo-network/xl1-cli` 5.6.1 (it needs the
@@ -306,7 +308,7 @@ Two traps:
   5.5.0 the CLI bundle renamed the class (`SimpleChainContractViewer$1`), so this
   pin failed with `UnknownProviderError` and the binding had to be omitted;
   5.6.x matches it by a stable provider id (see
-  [Provider identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/development.md#provider-identity)).
+  Provider identity (`xl1-knowledge/development.md#provider-identity`)).
 - Restart chain-serve with every `xl1` boot. Its memory buckets outlive the
   chain, so a new chain publishing over the old objects serves a stale head,
   and the indexer fails with `Ceiling N exceeds source head M`.
@@ -326,5 +328,5 @@ stop chain-serve as well; its buckets survive an `xl1` restart.
 - [Full local XL1 dApp stack](local-dapp-stack.md) — add a real reducer, coherent state/index publication, and public consumer verification.
 - [Unattended Sequence via CLI wallet](sequence-cli-wallet.md) — external CLI actor on Sequence.
 - [xl1-testing](SKILL.md) — the testing barrel this approach belongs to.
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — `GatewayBuilder` API and the `local` network entry.
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `InPageGatewaysProvider`, the REST transport, and `localEndpoint`.
+- Node Gateway (`xl1-knowledge/gateway-node.md`) — `GatewayBuilder` API and the `local` network entry.
+- Browser Gateway (`xl1-knowledge/gateway-browser.md`) — `InPageGatewaysProvider`, the REST transport, and `localEndpoint`.

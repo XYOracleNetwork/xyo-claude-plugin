@@ -6,7 +6,7 @@ Prescriptive design patterns for XL1 dApps: multi-party architecture principles,
 
 - `xl1-patterns`
 
-Its skills link to skills in `xyo-xl1-knowledge`, so installing this plugin from this marketplace installs that plugin too. Its links into that plugin point at the source repo on GitHub, so they still work when this plugin is installed on its own.
+Its skills refer to skills in `xyo-xl1-knowledge`, so installing this plugin from this marketplace installs that plugin too. Installed on its own it still works, and its skills say which plugin ships a skill that is missing.
 
 ## Install
 

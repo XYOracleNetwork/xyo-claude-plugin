@@ -5,9 +5,9 @@ Read this when you need to prove that a dApp's chain interactions work end-to-en
 This is one of several headless verification approaches under [xl1-testing](SKILL.md); it is the **network / testnet** variant (in-process signer against `sequence` or `local` — on `local`, drop the datalake wiring as noted in [step 3](#3-build-a-runner-per-actor)). For an external, unattended CLI-wallet actor on Sequence, see [Unattended Sequence via CLI wallet](sequence-cli-wallet.md).
 
 **Builds on:**
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — `GatewayBuilder` and the seed-phrase signer
-- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) — canonical `generateXyoBaseWalletFromPhrase` + `derivePath('<index>')` derivation, producing the `AccountInstance` the runner takes
-- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) — viewer API, transaction methods, capability detection
+- Node Gateway (`xl1-knowledge/gateway-node.md`) — `GatewayBuilder` and the seed-phrase signer
+- XL1 Identity & Wallets (`xl1-knowledge/identity.md`) — canonical `generateXyoBaseWalletFromPhrase` + `derivePath('<index>')` derivation, producing the `AccountInstance` the runner takes
+- Gateway (`xl1-knowledge/gateway.md`) — viewer API, transaction methods, capability detection
 
 ---
 
@@ -86,7 +86,7 @@ const player2Account = await baseWallet.derivePath('1')
 
 ### 3. Build a runner per actor
 
-Each account gets its own `.account(...).buildRunner()` call. Cache them with the lazy-promise pattern from [Node Gateway — Caching](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md#caching) if the script reuses them across phases.
+Each account gets its own `.account(...).buildRunner()` call. Cache them with the lazy-promise pattern from Node Gateway — Caching (`xl1-knowledge/gateway-node.md#caching`) if the script reuses them across phases.
 
 ```ts
 const runner1: XyoGatewayRunner = await new GatewayBuilder()
@@ -159,7 +159,7 @@ The script in the previous section proves the chain accepted the transaction and
 After `confirmSubmittedTransaction` returns, two watermarks must **both** advance past the tx's block before the service is expected to surface the data:
 
 1. **Chain availability gate** — `viewer.finalization.headNumber() >= blockContaining(txHash)`. The data is finalized on chain.
-2. **Indexer progress gate** — `indexer.lastIndexedBlock >= blockContaining(txHash)`. The indexer has walked past that block. Read this from the indexer's [progress endpoint](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md#progress-endpoint).
+2. **Indexer progress gate** — `indexer.lastIndexedBlock >= blockContaining(txHash)`. The indexer has walked past that block. Read this from the indexer's progress endpoint (`xl1-patterns/chain-data-indexing-service.md#progress-endpoint`).
 
 Once both gates pass, hit the application surface (e.g., `GET /api/games/:id`). If it returns the expected state, verification passes. If it doesn't, the indexer is **buggy, not behind** — and the verify script must fail loudly.
 
@@ -195,7 +195,7 @@ The 5-minute budget mirrors `confirmSubmittedTransaction`'s Sequence-tuned shape
 
 ### What this requires of the indexer
 
-The two-gate poll only works if the indexer service exposes `lastIndexedBlock` programmatically. Every indexer service must expose a [progress endpoint](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/chain-data-indexing-service.md#progress-endpoint) — that requirement is not a debugging affordance, it is part of the indexer service contract. Without it, the verify script cannot distinguish "indexer still working" from "indexer broken," and the agent will fall back to rationalizing the empty result as network slowness.
+The two-gate poll only works if the indexer service exposes `lastIndexedBlock` programmatically. Every indexer service must expose a progress endpoint (`xl1-patterns/chain-data-indexing-service.md#progress-endpoint`) — that requirement is not a debugging affordance, it is part of the indexer service contract. Without it, the verify script cannot distinguish "indexer still working" from "indexer broken," and the agent will fall back to rationalizing the empty result as network slowness.
 
 ---
 
@@ -207,7 +207,7 @@ Because the script derives via `generateXyoBaseWalletFromPhrase` + `derivePath('
 - An agent's verification script and a reviewer's browser wallet can use the same seed, so the reviewer continues from the state the script left.
 - Multi-account flows derived in the script (`derivePath('1')`, `derivePath('2')`, …) match accounts 2, 3, … in MetaMask on the same seed.
 
-If addresses do not line up, the script bypassed the canonical helpers — the failure is in the script, not the chain. See [Identity & Wallets — Anti-Patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md#anti-patterns).
+If addresses do not line up, the script bypassed the canonical helpers — the failure is in the script, not the chain. See Identity & Wallets — Anti-Patterns (`xl1-knowledge/identity.md#anti-patterns`).
 
 ---
 
@@ -233,10 +233,10 @@ If addresses do not line up, the script bypassed the canonical helpers — the f
 
 ## Cross-References
 
-- [Node Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-node.md) — `GatewayBuilder` API, caching, advanced locator escape hatch
-- [XL1 Identity & Wallets](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/identity.md) — canonical seed-phrase derivation and the cross-environment guarantee
-- [Gateway — Submitting Transactions](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#submitting-transactions) — `addPayloadsToChain`, `send`, `confirmSubmittedTransaction`
-- [Gateway — Reading Chain State](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#reading-chain-state) — viewer sub-viewers used for read-back assertions
+- Node Gateway (`xl1-knowledge/gateway-node.md`) — `GatewayBuilder` API, caching, advanced locator escape hatch
+- XL1 Identity & Wallets (`xl1-knowledge/identity.md`) — canonical seed-phrase derivation and the cross-environment guarantee
+- Gateway — Submitting Transactions (`xl1-knowledge/gateway.md#submitting-transactions`) — `addPayloadsToChain`, `send`, `confirmSubmittedTransaction`
+- Gateway — Reading Chain State (`xl1-knowledge/gateway.md#reading-chain-state`) — viewer sub-viewers used for read-back assertions
 - [dApp Definition of Done](dapp-checklist.md) — broader completion checklist this verification step plugs into
 - [Unattended Sequence via CLI wallet](sequence-cli-wallet.md) — the alternative: an external `xl1-wallet` CLI actor, unlocked by the user, for unattended Sequence-testnet runs (vs. this in-process seed-phrase signer)
 - [xl1-testing](SKILL.md) — the testing barrel this approach belongs to

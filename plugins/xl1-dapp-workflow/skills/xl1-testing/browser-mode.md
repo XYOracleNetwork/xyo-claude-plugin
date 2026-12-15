@@ -20,7 +20,7 @@ actual headless Chromium (driven by Playwright), so they exercise the real
 browser APIs. This is a fast unit/integration surface — for driving the fully
 rendered application UI end-to-end, use full-app Playwright e2e instead: the
 repo's own e2e package (often `packages/e2e`) if it has one, otherwise
-[Full-app Playwright e2e](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/testing.md#full-app-playwright-e2e)
+Full-app Playwright e2e (`xy-toolchain/testing.md#full-app-playwright-e2e`)
 in xy-toolchain. See [when to use which](#when-to-use-this-vs-full-app-e2e).
 
 ## Accessibility
@@ -45,7 +45,7 @@ pnpm exec playwright install chromium
 ### Preferred: `@ariestools/vitest-config`
 
 For monorepos that follow org-standard `spec/` layout, use the shared preset from
-[`xy-toolchain` (ariestools-skills) — testing § Shared preset](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/testing.md#shared-preset-ariestoolsvitest-config). The consumer injects the
+`xy-toolchain` (ariestools-skills) — testing § Shared preset (`xy-toolchain/testing.md#shared-preset-ariestoolsvitest-config`). The consumer injects the
 Playwright provider so Playwright stays optional for node-only repos:
 
 ```ts
@@ -177,12 +177,12 @@ toolchain ships no Playwright Test preset. If the repo already has an e2e
 workspace package (often `packages/e2e`, with its own `playwright.config.ts`
 and a `test` script that runs `playwright test`), add journeys there and follow
 its README and scripts. Otherwise create one as described in
-[Full-app Playwright e2e](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/testing.md#full-app-playwright-e2e).
+Full-app Playwright e2e (`xy-toolchain/testing.md#full-app-playwright-e2e`).
 
 ## Cross-References
 
 - [xl1-testing](SKILL.md) — the testing barrel this approach belongs to.
-- [`xy-toolchain` (ariestools-skills) — testing](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/testing.md) — `@ariestools/vitest-config`, `spec/` layout, `xy test` / `xy retest`.
-- [Full-app Playwright e2e](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-toolchain/testing.md#full-app-playwright-e2e) (xy-toolchain, canonical in ariestools-skills) — where a full-app e2e package lives and how to run it with pnpm. Prefer the repo's own e2e package (often `packages/e2e`) when one exists.
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — the in-page gateway / `InPageGatewaysProvider` code this mode is well-suited to test.
-- [Shared Test Vectors — `xl1-browser`](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/vectors.md#xl1-browser-browser-wallet-interface) — golden `globalThis.xyo`, `PostMessageRpcTransport`, signer/JWT, retained signing, and permissions fixtures for testing browser-wallet wiring and mobile WebView compatibility.
+- `xy-toolchain` (ariestools-skills) — testing (`xy-toolchain/testing.md`) — `@ariestools/vitest-config`, `spec/` layout, `xy test` / `xy retest`.
+- Full-app Playwright e2e (`xy-toolchain/testing.md#full-app-playwright-e2e`) (xy-toolchain, canonical in ariestools-skills) — where a full-app e2e package lives and how to run it with pnpm. Prefer the repo's own e2e package (often `packages/e2e`) when one exists.
+- Browser Gateway (`xl1-knowledge/gateway-browser.md`) — the in-page gateway / `InPageGatewaysProvider` code this mode is well-suited to test.
+- Shared Test Vectors — `xl1-browser` (`xl1-knowledge/vectors.md#xl1-browser-browser-wallet-interface`) — golden `globalThis.xyo`, `PostMessageRpcTransport`, signer/JWT, retained signing, and permissions fixtures for testing browser-wallet wiring and mobile WebView compatibility.

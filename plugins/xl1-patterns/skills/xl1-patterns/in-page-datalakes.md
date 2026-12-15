@@ -3,9 +3,9 @@
 Read this pattern when your React dApp needs to access chain data or the datalake without requiring the user to connect their wallet first. This is the foundation for building explorer views, leaderboards, game history, and any UI that reads chain data or writes to the datalake without a wallet connection. Multi-user views (game history, leaderboards) read the companion service's index over `/api/*`, not a browser chain walk.
 
 **Builds on:**
-- [Browser Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md) — `InPageGatewaysProvider`, `WalletGatewayProvider`, `GatewayProvider`, `useProvidedGateway()`, and the REST-over-RPC transport rule
-- [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) — DataLakeViewer reads by hash (`get(hashes)`), REST datalake endpoints
-- [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) — networks, viewer API, transports
+- Browser Gateway (`xl1-knowledge/gateway-browser.md`) — `InPageGatewaysProvider`, `WalletGatewayProvider`, `GatewayProvider`, `useProvidedGateway()`, and the REST-over-RPC transport rule
+- Datalakes (`xl1-knowledge/datalakes.md`) — DataLakeViewer reads by hash (`get(hashes)`), REST datalake endpoints
+- Gateway (`xl1-knowledge/gateway.md`) — networks, viewer API, transports
 - [Chain Data Indexing](chain-data-indexing-protocol.md) — schema-based querying and polling patterns
 
 ---
@@ -13,8 +13,8 @@ Read this pattern when your React dApp needs to access chain data or the datalak
 **Versioned identity:** existing archivist deduplication/lookup behavior must be
 checked before storing variants that share a data hash. New application identity
 and validation caches should use root hashes and applicable policy; do not assume
-the store preserves every `$version`/metadata representation. See [Payload Schema
-Evolution and Identity](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/payload-schema-evolution.md).
+the store preserves every `$version`/metadata representation. See Payload Schema
+Evolution and Identity (`xyo-knowledge/payload-schema-evolution.md`).
 
 ## The Problem
 
@@ -74,7 +74,7 @@ Two rules follow, and the examples below use both:
 
 **Note:** `WalletGatewayProvider` is a separate, wallet-only provider with no in-page fallback. Use `GatewayProvider` (not `WalletGatewayProvider`) when your app needs read-only access without a wallet.
 
-**Two independent datalake clients:** The wallet and the dApp each have their own datalake configuration. The wallet writes to whatever datalake(s) it is configured for; the dApp writes to its own via `RestDataLakeRunner`/`RestDataLakeViewer` (plain HTTP). These may point to the same endpoint, different endpoints, or either side may have no datalake at all. See [Datalakes — Two Independent Datalake Clients](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md) for the full breakdown. The dApp must not assume the wallet's datalake covers its persistence needs.
+**Two independent datalake clients:** The wallet and the dApp each have their own datalake configuration. The wallet writes to whatever datalake(s) it is configured for; the dApp writes to its own via `RestDataLakeRunner`/`RestDataLakeViewer` (plain HTTP). These may point to the same endpoint, different endpoints, or either side may have no datalake at all. See Datalakes — Two Independent Datalake Clients (`xl1-knowledge/datalakes.md`) for the full breakdown. The dApp must not assume the wallet's datalake covers its persistence needs.
 
 ---
 
@@ -127,14 +127,14 @@ goes over the RPC URL either way.
 For the local network, REST reads a path-based layout served by the
 `localEndpoint` prop (default `https://chain.aries.test:8791`); every other
 network reads the `<gatewayName>.xyo.space` subdomain layout. See
-[Browser Gateway — REST over RPC](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway-browser.md#rest-over-rpc)
+Browser Gateway — REST over RPC (`xl1-knowledge/gateway-browser.md#rest-over-rpc`)
 for the transport rule and the non-React equivalents.
 
 ---
 
 ## Datalake Client Setup
 
-The datalake is independent of the gateway — it is the dApp's own HTTP client, and it is where the dApp reads its off-chain payloads back. `gateway.connection.viewer` never reads from a datalake: `viewer.transaction.byHash(txHash)`, `viewer.block.payloadsByHash(hashes)`, and block reads (`viewer.block.blockByNumber`, etc.) return only what the gateway's own payload store holds — the on-chain payloads. Off-chain application payloads come from the datalake they were written to: take their hashes from the chain (`TransactionBoundWitness.payload_hashes[]`) and call `datalakeViewer.get(hashes)`. See [Gateway — What `block.blockByNumber` returns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow) for the full read semantics. The dApp needs a `RestDataLakeRunner` for writes and a `RestDataLakeViewer` for those reads, both on the same endpoint.
+The datalake is independent of the gateway — it is the dApp's own HTTP client, and it is where the dApp reads its off-chain payloads back. `gateway.connection.viewer` never reads from a datalake: `viewer.transaction.byHash(txHash)`, `viewer.block.payloadsByHash(hashes)`, and block reads (`viewer.block.blockByNumber`, etc.) return only what the gateway's own payload store holds — the on-chain payloads. Off-chain application payloads come from the datalake they were written to: take their hashes from the chain (`TransactionBoundWitness.payload_hashes[]`) and call `datalakeViewer.get(hashes)`. See Gateway — What `block.blockByNumber` returns (`xl1-knowledge/gateway.md#what-blockblockbynumber-and-friends-returns--hydration-is-shallow`) for the full read semantics. The dApp needs a `RestDataLakeRunner` for writes and a `RestDataLakeViewer` for those reads, both on the same endpoint.
 
 ```ts
 import {
@@ -338,7 +338,7 @@ This gives visitors immediate value (browsing data, and the dApp can write to th
 
 ## dApp State Management: Local Archivist + Remote Datalake
 
-Each browser session is isolated — payloads submitted by Player A are invisible to Player B unless both read from a shared data source. The wallet and the dApp are independent datalake clients (see [Datalakes](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/datalakes.md)), so the dApp cannot rely on the wallet's datalake for cross-player visibility. The dApp must manage its own state with two layers:
+Each browser session is isolated — payloads submitted by Player A are invisible to Player B unless both read from a shared data source. The wallet and the dApp are independent datalake clients (see Datalakes (`xl1-knowledge/datalakes.md`)), so the dApp cannot rely on the wallet's datalake for cross-player visibility. The dApp must manage its own state with two layers:
 
 ### Architecture
 
@@ -364,7 +364,7 @@ Each browser session is isolated — payloads submitted by Player A are invisibl
 
 ### The two layers
 
-1. **Local archivist (`IndexedDbArchivist`)** — a browser-side archivist backed by IndexedDB. Updated immediately when this browser submits a payload. Provides instant UI feedback without a network round-trip, survives page refresh, and supports schema-based filtering and cursor pagination. Deduplication by data hash is built in — inserting the same payload twice is a no-op. Use the `inserted` event to drive React state updates. See [Module System — Browser Archivist Selection](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xyo-knowledge/modules.md) for setup.
+1. **Local archivist (`IndexedDbArchivist`)** — a browser-side archivist backed by IndexedDB. Updated immediately when this browser submits a payload. Provides instant UI feedback without a network round-trip, survives page refresh, and supports schema-based filtering and cursor pagination. Deduplication by data hash is built in — inserting the same payload twice is a no-op. Use the `inserted` event to drive React state updates. See Module System — Browser Archivist Selection (`xyo-knowledge/modules.md`) for setup.
 
 2. **Remote datalake (dApp-configured)** — the dApp's own datalake endpoint, configured independently of the wallet's datalake. Use `RestDataLakeRunner` from `@xyo-network/xl1-sdk` for writes (every submit). For reads, **iterate the chain** via `gateway.connection.viewer.block.*` to discover the on-chain `TransactionBoundWitness` instances, then fetch their referenced off-chain payloads from this datalake with `datalakeViewer.get(hashes)` — the gateway viewer never reads from a datalake, so this is the only read that returns the bytes. Insert the freshly walked payloads into the local archivist — deduplication is automatic. Because this is the dApp's own HTTP layer, writes work with or without a wallet, and reads work entirely without one. The browser-side chain walk is prototype-only — see [Poll flow](#poll-flow).
 
@@ -487,5 +487,5 @@ Hashes and addresses surface throughout in-page datalake views (game IDs, player
 | Does the wallet's datalake cover the dApp's needs? | **Don't assume so.** The wallet and dApp are independent datalake clients. They may point to the same, different, or no endpoints. Always write to the dApp's datalake explicitly. |
 | Display data to unauthenticated users? | Place read components outside the wallet connection gate |
 | Need to poll for updates? | Derived views: re-fetch the service's `/api/*` route. Ephemeral, single-user reads: the polling pattern from [Chain Data Indexing](chain-data-indexing-protocol.md) — works with in-page gateway |
-| Which network for development? | Use Sequence (beta) — live chain, no real tokens. See [Gateway](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-knowledge/gateway.md) |
+| Which network for development? | Use Sequence (beta) — live chain, no real tokens. See Gateway (`xl1-knowledge/gateway.md`) |
 | Which in-page transport? | `transport="rest"`. It is not the prop's default, so pass it explicitly. Reach for `'rpc'` only when the deployment publishes no static layout, or a read must observe unfinalized state |

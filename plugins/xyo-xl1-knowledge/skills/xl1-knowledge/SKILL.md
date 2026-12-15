@@ -2,14 +2,14 @@
 name: xl1-knowledge
 description: XL1 blockchain development (XYO Layer One). Covers the XL1 chain, datalakes, gateway (generic, browser, and Node — including FinalizedBlockStream), published indexes (payload locators by schema, slash, producer licenses), website integration via @xyo-network/xl1-browser-system and the REST-over-RPC transport rule, identity, shared XL1 protocol/client/browser-wallet test vectors (vectors.protocol.xl1.network), and pointers to application substrates (Statement Graph, dapp-kit). Activates when building on XL1, integrating XL1 into a website, verifying XL1 SDK or mobile/browser wallet compatibility against shared test vectors, working with @xyo-network/xl1-* packages, or developing blockchain-backed applications.
 metadata:
-  version: 1.1.49 # x-release-please-version
+  version: 1.1.50 # x-release-please-version
   layer: 4
 ---
 
 # XL1 Blockchain Knowledge
 
-> **Part of the XYO plugin set.** Links to `github.com/XYOracleNetwork/xyo-skills/blob/…/skills/<skill>/…` point at skills shipped in other plugins of this set (`xl1-dapp-workflow`, `xl1-patterns`, `xl1-scaffold`).
-> When that skill is installed, read its local copy of the file; fetch the URL only when it is not.
+> **Other skills.** A reference such as `<skill>/<file>.md#<heading>` names a file in another installed skill. This skill refers to `xl1-dapp-kit`, `xl1-testing` (plugin `xl1-dapp-workflow`); `xl1-patterns`; `xl1-scaffold`.
+> If one of them is not installed, say so, name the plugin that ships it, and continue with what is here.
 
 This skill covers the XL1 blockchain (XYO Layer One) — a data-focused Layer 1 designed for high-throughput data applications. XL1 extends the XYO protocol with blockchain primitives: blocks, transactions, fees, staking, and consensus.
 
@@ -21,8 +21,8 @@ When you need to look up exact type definitions, install the relevant `@xyo-netw
 
 This is **Layer 4** of the XYO skill stack: `xy-development` (1) → `xy-toolchain` (2) → `xyo-knowledge` (3) → `xl1-knowledge` (4) → `xl1-patterns` (5) → `xl1-dapp-kit` (6) → `xl1-testing` (7) → `xl1-scaffold` (8) → `xl1-build` (9).
 
-- **Builds on:** [xyo-knowledge](../xyo-knowledge/SKILL.md) (3) — protocol primitives (payloads, bound witnesses, modules, accounts, wallets); `xy-toolchain` and `xy-development` from [ariestools-skills](https://github.com/ariestools/ariestools-skills) (1–2) — build tooling (`@ariestools/toolchain`, ESLint, TypeScript config, Vitest) and coding conventions (TypeScript, Git, testing, workflow)
-- **Hands off to:** [xl1-patterns](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/SKILL.md) (5) — when building application features, including the Statement Graph (append-only signed relationship claims, `@xyo-network/xl1-statement-graph-*`) and other application substrates that are not core chain; [xl1-dapp-kit](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-dapp-kit/SKILL.md) (6) — when adopting the portable headless application contracts (`@xyo-network/dapp-kit*`); [xl1-testing](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-testing/SKILL.md) (7) — when verifying chain interactions against a local chain or Sequence; [xl1-scaffold](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-scaffold/SKILL.md) (8) — when starting a new XL1 project
+- **Builds on:** [xyo-knowledge](../xyo-knowledge/SKILL.md) (3) — protocol primitives (payloads, bound witnesses, modules, accounts, wallets); `xy-toolchain` and `xy-development` from ariestools-skills (1–2) — build tooling (`@ariestools/toolchain`, ESLint, TypeScript config, Vitest) and coding conventions (TypeScript, Git, testing, workflow)
+- **Hands off to:** `xl1-patterns` (5) — when building application features, including the Statement Graph (append-only signed relationship claims, `@xyo-network/xl1-statement-graph-*`) and other application substrates that are not core chain; `xl1-dapp-kit` (6) — when adopting the portable headless application contracts (`@xyo-network/dapp-kit*`); `xl1-testing` (7) — when verifying chain interactions against a local chain or Sequence; `xl1-scaffold` (8) — when starting a new XL1 project
 
 ## Payload schema and identity rules
 
@@ -35,7 +35,7 @@ The XL1 gateway is reached exclusively through the SDK. Two rules apply to every
 1. **Never call XL1 JSON-RPC methods by name** (`blockViewer_blocksByNumber`, `transactionViewer_byHash`, and any other `<viewer>_<method>` pair — whether via raw `fetch` to `/rpc` or a hand-rolled JSON-RPC client). Go through `gateway.connection.viewer.*` for reads and gateway methods for writes.
 2. **Never use Ethereum RPC methods** (`eth_getBalance`, `eth_blockNumber`, `eth_call`, `eth_sendTransaction`, `personal_sign`, etc.) or Ethereum SDKs (`ethers`, `viem`, `web3.js`) against XL1. XL1 is not an EVM chain. Address compatibility via shared BIP44 derivation is the *only* thing XL1 shares with Ethereum.
 
-See [Gateway — Never Issue Raw RPC Calls](gateway.md#never-issue-raw-rpc-calls) for the rationale, the XL1 equivalents for each Ethereum method, and the structural grep self-check that gates "done." For dApps, the completion gate in xl1-testing walks the same check: [dApp Definition of Done — Gateway & Chain Access](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-testing/dapp-checklist.md#gateway--chain-access).
+See [Gateway — Never Issue Raw RPC Calls](gateway.md#never-issue-raw-rpc-calls) for the rationale, the XL1 equivalents for each Ethereum method, and the structural grep self-check that gates "done." For dApps, the completion gate in xl1-testing walks the same check: dApp Definition of Done — Gateway & Chain Access (`xl1-testing/dapp-checklist.md#gateway--chain-access`).
 
 ## Table of Contents
 
@@ -55,7 +55,7 @@ Read when working with XL1 chain data storage — archiving, querying, or config
 Read when connecting to the XL1 chain — generic gateway concepts, viewer API, networks (including REST roots), transaction submission (options, confirmation, and crash-safe **durable submission** with the phased `buildXl1Transaction` … `observeXl1TransactionFinality` functions), transports, and how to run a gateway node. Environment-specific construction lives in two sibling files.
 
 ### [Browser Gateway](gateway-browser.md)
-Read when integrating XL1 into any website — React dApps, plain pages, workers, service workers, and browser extensions. `@xyo-network/xl1-browser-system` is the preferred integration substrate and **REST is the preferred transport**; React dApps reach it through `InPageGatewaysProvider` with `transport="rest"` rather than launching a browser system directly. Also covers the Chrome wallet extension, `WalletGatewayProvider` / `GatewayProvider`, and `useProvidedGateway`. UX patterns built on top of the gateway live in [Browser UX](https://github.com/XYOracleNetwork/xyo-skills/blob/v1.1.49/skills/xl1-patterns/browser-ux.md).
+Read when integrating XL1 into any website — React dApps, plain pages, workers, service workers, and browser extensions. `@xyo-network/xl1-browser-system` is the preferred integration substrate and **REST is the preferred transport**; React dApps reach it through `InPageGatewaysProvider` with `transport="rest"` rather than launching a browser system directly. Also covers the Chrome wallet extension, `WalletGatewayProvider` / `GatewayProvider`, and `useProvidedGateway`. UX patterns built on top of the gateway live in Browser UX (`xl1-patterns/browser-ux.md`).
 
 ### [Node Gateway](gateway-node.md)
 Read when constructing a gateway in any non-browser context — backend services, indexers, CLIs, scheduled jobs, tests, and headless verification of dApps. Covers the canonical `GatewayBuilder` entry point (read-only and write-capable), owned gateway sessions (`buildSession()` / `buildRunnerSession()` and `stop()` for clean shutdown), the seed-phrase signer pattern, the lazy-promise caching pattern, and the `basicRemoteViewerLocator` escape hatch.

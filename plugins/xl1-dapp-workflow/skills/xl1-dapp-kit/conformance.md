@@ -41,4 +41,4 @@ Prefer existing verifiers over reinventing hash/plan checks. Use the verifiers t
 
 ## Relation to classic DoD
 
-The [dApp Definition of Done](../xl1-testing/dapp-checklist.md) (Gate 2, owned by xl1-testing) remains required for wallet/React/gateway anti-patterns. dapp-kit adds headless-runtime / ports / recovery / evidence-label gates on top — it does not waive Gate 1, the generic DoD in [`xy-development` (ariestools-skills) — workflow § Definition of Done](https://github.com/ariestools/ariestools-skills/blob/main/skills/xy-development/workflow.md#definition-of-done).
+The [dApp Definition of Done](../xl1-testing/dapp-checklist.md) (Gate 2, owned by xl1-testing) remains required for wallet/React/gateway anti-patterns. dapp-kit adds headless-runtime / ports / recovery / evidence-label gates on top — it does not waive Gate 1, the generic DoD in `xy-development` (ariestools-skills) — workflow § Definition of Done (`xy-development/workflow.md#definition-of-done`).
